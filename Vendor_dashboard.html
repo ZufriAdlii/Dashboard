@@ -6,7 +6,7 @@
 <title>Utara Infra &mdash; Vendor Tracker</title>
 <meta name="description" content="Infrastructure work distance and value by vendor — Utara Infra Sdn Bhd.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0E1320">
+<meta name="theme-color" content="#090B12">
 <style>:root{
   --paper:#DFE3E9; --card:#ECEEF2; --card-2:#E6E9EE; --sunk:#D6DBE2;
   --panel:#E2EDE6; --thead:#E4E7EC; --gold:#F5B324; --green-ink:#4C7A5C;
@@ -19,20 +19,23 @@
   --sage:#7C3AED; --sage-soft:#F1E9FE; --cat3:#D97706;
   --red:#DC2626; --red-soft:#FDECEC;
   --shadow:0 10px 30px -12px rgba(27,31,59,.22);
+  --on-accent:#fff; --st1:#0B4F9C; --st2:#2F7DD8; --st3:#5A9BE6; --st4:#7A869C;
   --sans:'Segoe UI',ui-sans-serif,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
   --num:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
 }
 :root[data-theme="dark"]{
-  --paper:#0E1320; --card:#161B29; --card-2:#1A2030; --sunk:#121725;
-  --panel:#141B22; --thead:#1A2030; --gold:#F5B324; --green-ink:#7FB894;
-  --ink:#E7ECF5; --body-c:#B3BCCC; --mute:#8B95A7; --faint:#6E7787;
-  --rule:rgba(255,255,255,.09); --rule-2:rgba(255,255,255,.17);
-  --green:#4FC181; --green-soft:rgba(79,193,129,.14);
-  --indigo:#7AA2F7; --indigo-soft:rgba(122,162,247,.14);
-  --clay:#EF7B6E; --clay-soft:rgba(239,123,110,.14);
-  --ochre:#E0A144; --ochre-soft:rgba(224,161,68,.14);
-  --sage:#B08AF0; --sage-soft:rgba(176,138,240,.14); --cat3:#E0A144;
-  --red:#EF7B6E; --red-soft:rgba(239,123,110,.14);
+  /* Midnight Gold */
+  --paper:#090B12; --card:#12151F; --card-2:#171B27; --sunk:#0D1018;
+  --panel:#13161F; --thead:#161A26; --gold:#F5B324; --green-ink:#F8CC6A;
+  --ink:#E9ECF3; --body-c:#B7BFCE; --mute:#8E97A8; --faint:#737C8E;
+  --rule:rgba(255,255,255,.08); --rule-2:rgba(255,255,255,.15);
+  --green:#F5B324; --green-soft:rgba(245,179,36,.13);
+  --indigo:#5AA9FF; --indigo-soft:rgba(90,169,255,.14);
+  --clay:#FF6B6B; --clay-soft:rgba(255,107,107,.14);
+  --ochre:#FF8A65; --ochre-soft:rgba(255,138,101,.14);
+  --sage:#A78BFA; --sage-soft:rgba(167,139,250,.14); --cat3:#FF8A65;
+  --red:#FF6B6B; --red-soft:rgba(255,107,107,.14);
+  --on-accent:#17120A; --st1:#BFE0FF; --st2:#5AA9FF; --st3:#3B8BE8; --st4:#8592AD;
   --shadow:0 14px 40px -16px rgba(0,0,0,.75);
 }
 *{box-sizing:border-box}
@@ -159,7 +162,7 @@ h1 em{font-style:normal;color:var(--green)}
   background:repeating-linear-gradient(90deg,var(--rule-2) 0 1px,transparent 1px 26px)}
 
 /* ── buttons ──────────────────────────── */
-button{font-size:13px;padding:9px 15px;border:1px solid var(--green);background:var(--green);color:#fff;
+button{font-size:13px;padding:9px 15px;border:1px solid var(--green);background:var(--green);color:var(--on-accent);
        cursor:pointer;transition:filter .14s,color .14s,border-color .14s}
 button:hover{filter:brightness(1.08)}
 button.ghost{background:transparent;color:var(--body-c);border-color:var(--rule-2)}
@@ -188,7 +191,7 @@ button.ghost:hover{color:var(--ink);border-color:var(--mute);filter:none}
       border:1px solid var(--rule-2);background:transparent;color:var(--body-c);cursor:pointer}
 .chip .c{font-size:11px;color:var(--faint);font-family:var(--num)}
 .chip:hover{border-color:var(--mute);color:var(--ink)}
-.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip.on{background:var(--green);border-color:var(--green);color:var(--on-accent)}
 .chip.on .c{color:rgba(255,255,255,.8)}
 .chip.zero{opacity:.35}
 .mfilter{display:flex;width:100%;justify-content:space-between;align-items:center;
@@ -198,7 +201,7 @@ button.ghost:hover{color:var(--ink);border-color:var(--mute);filter:none}
 .mfilter::after{content:"▾"}
 .mfilter[aria-expanded="true"]::after{content:"▴"}
 #mfilter-n:empty,.sb-n:empty{display:none}
-#mfilter-n{font-size:11px;background:var(--green);color:#fff;padding:1px 7px;margin-left:8px}
+#mfilter-n{font-size:11px;background:var(--green);color:var(--on-accent);padding:1px 7px;margin-left:8px}
 
 /* ── controls ─────────────────────────── */
 .controls{background:var(--card);border:1px solid var(--rule);padding:14px 18px;
@@ -237,7 +240,7 @@ button.ghost:hover{color:var(--ink);border-color:var(--mute);filter:none}
 .tab:hover{color:var(--ink);filter:none}
 .tab.on{color:var(--ink);border-bottom-color:var(--green);font-weight:600}
 .tab-n{font-size:11px;font-family:var(--num);background:var(--sunk);color:var(--mute);padding:1px 7px}
-.tab.on .tab-n{background:var(--green);color:#fff}
+.tab.on .tab-n{background:var(--green);color:var(--on-accent)}
 .view{display:none}
 .view.on{display:block}
 
@@ -262,6 +265,22 @@ button.ghost:hover{color:var(--ink);border-color:var(--mute);filter:none}
 
 /* ── panels ───────────────────────────── */
 .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin-bottom:22px}
+.col-stack{display:grid;gap:22px;align-content:start;min-width:0}
+.col-stack > .panel{margin:0}
+/* ── panel status tapak ── */
+.st-row{display:grid;grid-template-columns:200px 1fr 50px 48px;align-items:center;gap:16px;
+  padding:9px 0;cursor:pointer;color:var(--c)}
+.st-row:hover .st-lb{background:color-mix(in srgb, var(--c) 12%, transparent)}
+.st-row:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+.st-lb{justify-self:start;font-family:var(--num);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 10px;border-radius:4px;border:1px solid currentColor;white-space:nowrap;transition:background .15s}
+.st-tr{height:5px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.st-tr i{display:block;height:100%;border-radius:3px;background:currentColor}
+.st-n{font-family:var(--num);font-size:13px;text-align:right;color:var(--ink)}
+.st-sep{border:0;border-top:1px dashed var(--rule-2);margin:10px 0 6px}
+.st-cap{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:0 0 2px}
+.st-foot{margin-top:12px;font-size:12px;color:var(--faint)}
+@media (max-width:560px){.st-row{grid-template-columns:1fr 50px 44px;gap:8px 12px}.st-tr{grid-column:1 / -1}}
 .panel{background:var(--card);border:1px solid var(--rule);padding:24px 26px 26px}
 .panel h2{margin:0 0 5px;font-size:18px;letter-spacing:-.02em;font-weight:600}
 .panel .note{margin:0 0 20px;font-size:13px;color:var(--mute);line-height:1.5;max-width:74ch}
@@ -712,11 +731,11 @@ tfoot td{padding:9px 10px;font-size:12px}
 .upd.on{opacity:1;transform:none;pointer-events:auto}
 .upd-dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;
   box-shadow:0 0 0 0 var(--green);animation:updpulse 1.8s ease-out infinite}
-@keyframes updpulse{0%{box-shadow:0 0 0 0 rgba(79,193,129,.55)}100%{box-shadow:0 0 0 9px rgba(79,193,129,0)}}
+@keyframes updpulse{0%{box-shadow:0 0 0 0 rgba(245,179,36,.5)}100%{box-shadow:0 0 0 9px rgba(245,179,36,0)}}
 .upd-txt{font-size:12.5px;line-height:1.45;color:var(--body-c)}
 .upd-txt b{display:block;color:var(--ink);font-size:13px}
 .upd button{padding:7px 12px;font-size:12px;white-space:nowrap}
-.upd #upd-go{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+.upd #upd-go{background:var(--green);border-color:var(--green);color:var(--on-accent);font-weight:600}
 .upd #upd-go:hover{filter:brightness(1.08)}
 .upd #upd-later{background:transparent}
 #refresh.has-update{color:var(--green);font-weight:600}
@@ -975,6 +994,29 @@ table.wtab tr:hover td{background:transparent;color:var(--body-c)}
 .wtab tr.wme td{background:var(--green-soft)}
 .wtab tr.wme td:first-child{font-weight:600;color:var(--ink)}
 
+
+/* ════ Midnight Gold layer ════════════════════════════════ */
+.tabs{display:inline-flex!important;flex-wrap:wrap;gap:4px!important;padding:4px;margin:6px 0 18px!important;
+  border:1px solid var(--rule)!important;border-radius:12px;background:var(--card)}
+.tab{padding:8px 16px!important;border:0!important;border-radius:9px;margin:0!important;font-size:13px!important;
+  font-weight:500!important;color:var(--mute)}
+.tab:hover{color:var(--ink);background:var(--card-2)}
+.tab.on{background:var(--card-2);color:var(--ink)!important;font-weight:600!important;
+  box-shadow:inset 0 0 0 1px var(--rule-2)}
+.tab.on .tab-n{background:var(--green);color:var(--on-accent)}
+.kpis{gap:14px!important}
+.kpi{border-radius:14px!important;padding:16px 18px 14px!important}
+.kpi .lbl{font-size:11px!important;text-transform:uppercase;letter-spacing:.08em}
+.kpi .val{font-size:27px!important;letter-spacing:-.02em!important;margin:8px 0 6px!important}
+:root[data-theme="dark"] .kpi.ok{background:linear-gradient(180deg,rgba(245,179,36,.10),rgba(245,179,36,.02))!important;
+  border-color:rgba(245,179,36,.32)!important}
+.panel{border-radius:16px}
+.vmore{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px;
+  font-size:12.5px;color:var(--mute)}
+.vmore button{padding:8px 14px;border-radius:10px;border:1px solid var(--rule-2);background:transparent;
+  color:var(--body-c);font-size:12.5px;font-weight:500;cursor:pointer}
+.vmore button:hover{border-color:var(--green);color:var(--green)}
+.st-pc{font-family:var(--num);font-size:11.5px;text-align:right;color:var(--faint)}
 </style>
 </head>
 <body>
@@ -1192,19 +1234,27 @@ table.wtab tr:hover td{background:transparent;color:var(--body-c)}
   <div class="grid">
     <section class="panel">
       <h2>Vendor ranking</h2>
-      <p class="note">Ranked by vendor cost; the % is each vendor's share of total vendor cost. Bar length is the vendor's total distance, split by build method.
+      <p class="note">Ranked by vendor cost; bar length and % are each vendor's cost. Colours show each build method's share of the vendor's metres.
          Click a name for all its sites, or a single segment for that category alone.</p>
       <div id="vbars"></div>
       <div class="legend" id="legend"></div>
     </section>
 
-    <section class="panel">
-      <h2>Build method</h2>
-      <p class="note">Each category shows its total metres and vendor cost. Click for the site list.</p>
-      <div id="catrows"></div>
-      <div class="panel-hint" id="cathint"></div>
-      <div id="notes"></div>
-    </section>
+    <div class="col-stack">
+      <section class="panel">
+        <h2>Site status</h2>
+        <p class="note">Where every application stands. Click a row for its site list.</p>
+        <div id="strows"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Build method</h2>
+        <p class="note">Each category shows its total metres and vendor cost. Click for the site list.</p>
+        <div id="catrows"></div>
+        <div class="panel-hint" id="cathint"></div>
+        <div id="notes"></div>
+      </section>
+    </div>
   </div>
 
   <section class="panel">
@@ -1327,7 +1377,7 @@ table.wtab tr:hover td{background:transparent;color:var(--body-c)}
     </span>
     <button type="button" id="sla-col" class="sla-sw" role="switch" aria-checked="true"
       title="Show or hide the 95-day SLA column"><span class="sw" aria-hidden="true"><i></i></span><span>SLA</span></button>
-    <span class="rowmode-note">Applications that share a project name are the same site &mdash; merging them shows the full site cost on one line.</span>
+    <span class="rowmode-note">Applications that share a reference base (e.g. MX-Q2-26-030-01 and -02) or a project name are the same site &mdash; merging them shows the full site cost on one line.</span>
   </div>
   <div class="tablewrap">
     <table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table>
@@ -1532,7 +1582,7 @@ function setTheme(t){
   document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.remove());
   const tc=document.createElement('meta');
   tc.setAttribute('name','theme-color');
-  tc.setAttribute('content', theme==='dark' ? '#0E1320' : '#DFE3E9');
+  tc.setAttribute('content', theme==='dark' ? '#090B12' : '#DFE3E9');
   document.head.appendChild(tc);
   ['theme','gate-theme'].forEach(id=>{
     const el=document.getElementById(id);
@@ -1616,15 +1666,39 @@ const VRATE_NOTE = 'Vendor cost — sites under 1,000 m are a lump sum covering 
   'up to 250 m RM3,000, 251–500 m RM3,600, 501–750 m RM4,200, 751–999 m RM5,000. ' +
   'Sites of 1,000 m and over: trenching/HDD and main-road poles RM6.30/m, housing poles and existing ' +
   'infrastructure RM1.30/m, plus TMP RM1,500 and as-built RM1,500, plus CD RM1,000 unless the site uses ' +
-  'existing infrastructure only. Rows sharing a project name are one site, so fixed charges are counted once.';
+  'existing infrastructure only. Rows sharing a reference base (e.g. MX-Q2-26-030-01 and -02) or a project name are one site, so fixed charges are counted once.';
 
 /* Satu tapak = satu kos. Baris yang berkongsi nama projek digabung dahulu.
    Kos berubah (kadar semeter) kekal pada baris masing-masing; kos tetap
    (TMP, CD, as-built) atau lump sum diletak penuh pada satu baris sahaja. */
+/* Kunci tapak: baris digabung jika asas rujukan sama (MX-Q2-26-030-01 & -02 → MX-Q2-26-030)
+   ATAU nama projek sama. Gabungan berantai diselesaikan dengan union-find. */
+const refBase = ref => {
+  const t = String(ref || '').trim().toUpperCase();
+  const m = t.match(/^(.+-\d{3})-\d{2}$/);   /* untuk perbandingan sahaja: ambil sebelum 2 digit terakhir; rujukan asal tak diubah */
+  return m ? m[1] : t;
+};
+const nameKey = r => String(r.np || '').toLowerCase().replace(/\s+/g,' ').trim();
+function assignSiteKeys(rows){
+  const par = rows.map((_,i) => i);
+  const find = i => { while(par[i] !== i){ par[i] = par[par[i]]; i = par[i]; } return i; };
+  const join = (a,b) => { a = find(a); b = find(b); if(a !== b) par[b] = a; };
+  const seen = new Map();
+  rows.forEach((r,i) => {
+    const keys = [];
+    const rb = refBase(r.ref); if(rb && rb !== '—') keys.push('R:' + rb);
+    const nk = nameKey(r);     if(nk && nk !== '—') keys.push('N:' + nk);
+    if(!keys.length) keys.push('X:' + i);
+    keys.forEach(k => seen.has(k) ? join(seen.get(k), i) : seen.set(k, i));
+  });
+  rows.forEach((r,i) => { r.sk = 'S' + find(i); });
+}
+
 function assignVendorCost(rows){
+  assignSiteKeys(rows);
   const groups = new Map();
   rows.forEach(r => {
-    const k = r.np.toLowerCase().replace(/\s+/g,' ').trim();
+    const k = r.sk;
     if(!groups.has(k)) groups.set(k, []);
     groups.get(k).push(r);
   });
@@ -1938,6 +2012,7 @@ function browHTML(label, value, share, cls){
 }
 
 /* ---- vendor bars (bertindan mengikut kategori) ---- */
+let V_ALL = false;   /* Vendor ranking: top 8 atau semua */
 function drawVendors(){
   const R = rows(null), m = new Map();
   for(const r of R){
@@ -1947,21 +2022,28 @@ function drawVendors(){
     CATS.forEach(c => o[c.k] += mval(r, c.k));
   }
   const list = [...m.values()].sort((a,b) => b.rmv - a.rmv);
-  const max = Math.max(1, ...list.map(o => o.t));
+  const max = Math.max(1, ...list.map(o => o.rmv));
   const totRM = list.reduce((s,x)=>s+x.rmv,0);
+  const TOPN = 8, shown = V_ALL ? list : list.slice(0, TOPN), rest = list.slice(TOPN);
+  const restRM = rest.reduce((s,x) => s + x.rmv, 0);
 
-  $('vbars').innerHTML = list.map(o => `
+  $('vbars').innerHTML = shown.map(o => `
     <div class="tbar" data-v="${esc(o.v)}">
       <div class="tbar-head">
         <span class="nm">${esc(o.v)}</span>
         <span class="ct">${km(o.m)} m · ${rmShort(o.rmv)} · ${fmt(o.n)} sites · ${pc(o.rmv, totRM).toFixed(1)}%</span>
       </div>
-      <div class="track" style="width:${Math.max(6, o.t/max*100)}%">
+      <div class="track" style="width:${Math.max(6, o.rmv/max*100)}%">
         ${CATS.map(c => o[c.k] > 0
           ? `<span class="${c.sw}" style="width:${o[c.k]/Math.max(o.t,1)*100}%" data-cat="${c.k}" title="${c.l}: ${mfmt(o[c.k])}"></span>`
           : '').join('')}
       </div>
-    </div>`).join('') || '<div class="pbm-empty">No sites match these filters.</div>';
+    </div>`).join('') +
+    (rest.length ? `<div class="vmore"><span>${V_ALL ? 'Showing all ' + fmt(list.length) + ' vendors'
+        : 'Others (' + rest.length + ' vendor' + (rest.length > 1 ? 's' : '') + '): ' + rm(restRM) + ' &middot; ' + pc(restRM, totRM).toFixed(1) + '%'}</span>
+        <button type="button" id="vmore-btn">${V_ALL ? 'Show top ' + TOPN : 'Show all ' + fmt(list.length) + ' vendors'}</button></div>` : '')
+    || '<div class="pbm-empty">No sites match these filters.</div>';
+  const vb = $('vmore-btn'); if(vb) vb.onclick = () => { V_ALL = !V_ALL; drawVendors(); };
 
   $('legend').innerHTML = CATS.map(c => `<span><i class="${c.sw}"></i>${c.l}</span>`).join('');
 
@@ -2015,6 +2097,37 @@ function drawCats(){
 }
 
 /* ---- nota papan ---- */
+/* panel status tapak: aliran kerja + Dropped; Unassigned diasingkan (bertindih dengan status) */
+const isUnassigned = r => !r.v || /^(unassigned|not assigned|tiada|—|-)$/i.test(String(r.v).trim());
+function drawStatus(){
+  const R = rows(null), T = R.length;
+  const ST = [['cpc','var(--st1)'], ['wp','var(--st2)'], ['il','var(--st3)'], ['mohon','var(--st4)'], ['drop','var(--red)']];
+  const by = {}; R.forEach(r => { const k = state(r); (by[k] = by[k] || []).push(r); });
+  const un = R.filter(isUnassigned);
+  const unA = un.filter(r => state(r) !== 'drop'), unD = un.filter(r => state(r) === 'drop');
+  const row = (key, label, col, list) =>
+    `<div class="st-row" style="--c:${col}" data-k="${key}" tabindex="0" role="button"
+       title="${esc(label)}: ${fmt(list.length)} of ${fmt(T)} (${pc(list.length, T).toFixed(1)}%)">
+       <span class="st-lb">${esc(label)}</span>
+       <span class="st-tr"><i style="width:${list.length ? Math.max(1.5, list.length / Math.max(1,T) * 100) : 0}%"></i></span>
+       <span class="st-n">${fmt(list.length)}</span><span class="st-pc">${pc(list.length, T).toFixed(1)}%</span></div>`;
+  $('strows').innerHTML = ST.map(([k,c]) => row(k, STLBL[k], c, by[k] || [])).join('') +
+    `<hr class="st-sep"><p class="st-cap">Needs attention</p>` +
+    row('unA', 'Unassigned \u00b7 Active', 'var(--gold)', unA) +
+    row('unD', 'Unassigned \u00b7 Dropped', 'var(--faint)', unD) +
+    `<p class="st-foot">${fmt(un.length)} unassigned in total &middot; ${fmt(unA.length)} active (need a vendor), ${fmt(unD.length)} dropped</p>`;
+  $('strows').querySelectorAll('.st-row').forEach(el => {
+    const go = () => {
+      const k = el.dataset.k;
+      openList(k === 'unA' ? {eyebrow:'Site status', title:'Unassigned \u00b7 Active', rows:unA}
+             : k === 'unD' ? {eyebrow:'Site status', title:'Unassigned \u00b7 Dropped', rows:unD}
+             : {eyebrow:'Site status', title:STLBL[k], rows:by[k] || []});
+    };
+    el.onclick = go;
+    el.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } };
+  });
+}
+
 function drawNotes(R){
   const box = $('notes'); if(!box) return;
   const A = vendorAgg(R).sort((a,b) => (basis==='cad' ? b.jc-a.jc : b.js-a.js));
@@ -2293,7 +2406,7 @@ const RANK = {drop:0, mohon:1, il:2, wp:3, cpc:4};
 function mergeSites(R){
   const g = new Map();
   R.forEach(r => {
-    const k = r.np.toLowerCase().replace(/\s+/g,' ').trim();
+    const k = r.sk || nameKey(r);
     if(!g.has(k)) g.set(k, []);
     g.get(k).push(r);
   });
@@ -2597,7 +2710,7 @@ function download(text, name){
 
 /* ---- render ---- */
 function render(){
-  drawSlicers(); drawKpis(); drawVendors(); drawCats(); drawScorecard();
+  drawSlicers(); drawKpis(); drawVendors(); drawCats(); drawStatus(); drawScorecard();
   drawMatrix(); drawGraphs(); drawReport();
   groupRows('telcorows','t','Telco'); groupRows('daerahrows','d','District'); groupRows('yearrows','y','Year');
   drawTable();
