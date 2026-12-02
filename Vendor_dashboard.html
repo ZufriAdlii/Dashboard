@@ -8,18 +8,19 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#090B12">
 <style>:root{
-  --paper:#DFE3E9; --card:#ECEEF2; --card-2:#E6E9EE; --sunk:#D6DBE2;
-  --panel:#E2EDE6; --thead:#E4E7EC; --gold:#F5B324; --green-ink:#4C7A5C;
-  --ink:#1B1F3B; --body-c:#3E4759; --mute:#6B7280; --faint:#9AA3AF;
-  --rule:#D1D6DE; --rule-2:#BFC6D0;
-  --green:#2FA360; --green-soft:#E7F6EC;
-  --indigo:#2563EB; --indigo-soft:#E6EEFD;
-  --clay:#DC2626; --clay-soft:#FDECEC;
-  --ochre:#D97706; --ochre-soft:#FEF3E2;
-  --sage:#7C3AED; --sage-soft:#F1E9FE; --cat3:#D97706;
-  --red:#DC2626; --red-soft:#FDECEC;
-  --shadow:0 10px 30px -12px rgba(27,31,59,.22);
-  --on-accent:#fff; --st1:#0B4F9C; --st2:#2F7DD8; --st3:#5A9BE6; --st4:#7A869C;
+  /* Soft Light: neutral hangat yang redup, sepadan dengan Midnight Gold */
+  --paper:#D6D3CB; --card:#E4E1DA; --card-2:#DCD9D1; --sunk:#CCC8BF;
+  --panel:#DFDBD2; --thead:#DAD6CD; --gold:#C8900F; --green-ink:#7A5A10;
+  --ink:#1F2330; --body-c:#3B404D; --mute:#585D6B; --faint:#6B6F7B;
+  --rule:rgba(31,35,48,.12); --rule-2:rgba(31,35,48,.22);
+  --green:#946500; --green-soft:rgba(148,101,0,.13);
+  --indigo:#2459B8; --indigo-soft:rgba(36,89,184,.12);
+  --clay:#B8362F; --clay-soft:rgba(184,54,47,.12);
+  --ochre:#C0502A; --ochre-soft:rgba(192,80,42,.12);
+  --sage:#6444C8; --sage-soft:rgba(100,68,200,.12); --cat3:#C0502A;
+  --red:#B8362F; --red-soft:rgba(184,54,47,.12);
+  --shadow:0 10px 28px -14px rgba(31,35,48,.30);
+  --on-accent:#fff; --st1:#0B3F80; --st2:#2459B8; --st3:#4F82CF; --st4:#6E7688;
   --sans:'Segoe UI',ui-sans-serif,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
   --num:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
 }
@@ -1017,6 +1018,81 @@ table.wtab tr:hover td{background:transparent;color:var(--body-c)}
   color:var(--body-c);font-size:12.5px;font-weight:500;cursor:pointer}
 .vmore button:hover{border-color:var(--green);color:var(--green)}
 .st-pc{font-family:var(--num);font-size:11.5px;text-align:right;color:var(--faint)}
+
+/* ════ penapis lajur gaya Excel ════════════════════════════ */
+.xf-h{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.xf-lbl{cursor:pointer}
+.xf-ar{color:var(--green);font-size:10px;margin-left:2px}
+.xf-btn{all:unset;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:2px;
+  border-radius:4px;color:var(--faint);cursor:pointer;flex:none;vertical-align:middle}
+.xf-btn:hover{background:var(--card-2);color:var(--ink)}
+.xf-btn.on{background:var(--green);color:var(--on-accent)}
+.xf-btn:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.xf-btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xf-lhead{display:flex;align-items:center;gap:14px;padding:0 0 8px;margin-bottom:6px;border-bottom:1px solid var(--rule);
+  font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.xf-lhead > span:first-child{flex:1}
+#xf-pop{position:fixed;z-index:200;width:270px;max-width:calc(100vw - 20px);background:var(--card);color:var(--ink);
+  border:1px solid var(--rule-2);border-radius:12px;box-shadow:var(--shadow);padding:10px;display:none;
+  font-size:13px;text-transform:none;letter-spacing:0;font-weight:400}
+#xf-pop.on{display:block}
+#xf-pop .xs{display:flex;flex-direction:column;gap:2px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--rule)}
+#xf-pop .xs button{all:unset;display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;cursor:pointer;color:var(--body-c)}
+#xf-pop .xs button:hover,#xf-pop .xs button.on{background:var(--card-2);color:var(--ink)}
+#xf-pop .xs button.on{color:var(--green)}
+#xf-pop input[type=search]{width:100%;padding:7px 9px;border:1px solid var(--rule-2);border-radius:7px;background:var(--sunk);
+  color:var(--ink);font-size:12.5px;margin-bottom:6px}
+#xf-pop .xl{max-height:230px;overflow:auto;border:1px solid var(--rule);border-radius:7px;padding:4px}
+#xf-pop label{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:5px;cursor:pointer;color:var(--body-c)}
+#xf-pop label:hover{background:var(--card-2)}
+#xf-pop label .c{margin-left:auto;font-family:var(--num);font-size:11px;color:var(--faint)}
+#xf-pop label.all{font-weight:600;color:var(--ink);border-bottom:1px solid var(--rule);border-radius:0;margin-bottom:2px}
+#xf-pop .xn{font-size:11.5px;color:var(--faint);padding:4px 6px}
+#xf-pop .xb{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+#xf-pop .xb button{padding:7px 12px;font-size:12.5px;border-radius:8px}
+#xf-pop .xb .ghost2{background:transparent;border:1px solid var(--rule-2);color:var(--body-c)}
+
+/* ════ Site list: lajur kekal, nombor kanan, status, Columns ════ */
+td.num,td.dt,th.num{text-align:right}
+th.num .xf-h{justify-content:flex-end}
+.pj{display:flex;align-items:center;gap:8px;min-width:0}
+.pj-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--ink)}
+.apps-tag{flex:none;font-family:var(--num);font-size:10.5px;padding:1px 7px;border-radius:99px;
+  border:1px solid color-mix(in srgb,var(--green) 45%,transparent);color:var(--green-ink);background:var(--green-soft)}
+.tag.s1{color:var(--st1);background:color-mix(in srgb,var(--st1) 14%,transparent);border-color:color-mix(in srgb,var(--st1) 35%,transparent)}
+.tag.s2{color:var(--st2);background:color-mix(in srgb,var(--st2) 14%,transparent);border-color:color-mix(in srgb,var(--st2) 35%,transparent)}
+.tag.s3{color:var(--st3);background:color-mix(in srgb,var(--st3) 14%,transparent);border-color:color-mix(in srgb,var(--st3) 35%,transparent)}
+.tag.s4{color:var(--st4);background:color-mix(in srgb,var(--st4) 12%,transparent);border-color:color-mix(in srgb,var(--st4) 35%,transparent)}
+.tag.sdrop{color:var(--red);background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 35%,transparent)}
+.f-on{color:var(--green-ink)}
+@media (min-width:761px){
+  #thead th:nth-child(-n+3),#tbody td:nth-child(-n+3){position:sticky;background:var(--card)}
+  #tbody tr:nth-child(odd) td:nth-child(-n+3){background:var(--card-2)}
+  #tbody tr:hover td:nth-child(-n+3){background:linear-gradient(var(--green-soft),var(--green-soft)),var(--card)}
+  #thead th:nth-child(-n+3){z-index:5;background:var(--thead)}
+  #tbody td:nth-child(-n+3){z-index:1}
+  #thead th:nth-child(1),#tbody td:nth-child(1){left:0;min-width:64px;max-width:64px;width:64px}
+  #thead th:nth-child(2),#tbody td:nth-child(2){left:64px;min-width:150px;max-width:150px;width:150px}
+  #thead th:nth-child(3),#tbody td:nth-child(3){left:214px;min-width:280px;max-width:280px;width:280px;
+    transition:box-shadow .15s}
+  .tablewrap.scrolled-x #thead th:nth-child(3),.tablewrap.scrolled-x #tbody td:nth-child(3){box-shadow:10px 0 14px -12px rgba(0,0,0,.6)}
+}
+.col-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:9px;border:1px solid var(--rule-2);
+  background:transparent;color:var(--body-c);font-size:12.5px;font-weight:600;cursor:pointer}
+.col-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.col-btn:hover,.col-btn.on{border-color:var(--green);color:var(--green-ink);background:var(--green-soft)}
+.col-btn .col-n{font-family:var(--num);font-size:11px;opacity:.8}
+#col-pop{position:fixed;z-index:200;width:250px;max-width:calc(100vw - 20px);background:var(--card);color:var(--ink);
+  border:1px solid var(--rule-2);border-radius:12px;box-shadow:var(--shadow);padding:10px;display:none;font-size:13px}
+#col-pop.on{display:block}
+#col-pop .cp-h{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:2px 6px 4px}
+#col-pop .cp-lock{font-size:11.5px;color:var(--faint);padding:0 6px 8px;border-bottom:1px solid var(--rule);margin-bottom:4px}
+#col-pop label{display:flex;align-items:center;gap:9px;padding:5px 6px;border-radius:6px;cursor:pointer;color:var(--body-c)}
+#col-pop label:hover{background:var(--card-2)}
+#col-pop input{accent-color:var(--green)}
+#col-pop .cp-f{display:flex;justify-content:space-between;border-top:1px solid var(--rule);margin-top:6px;padding-top:8px}
+#col-pop .cp-f button{all:unset;cursor:pointer;font-size:12.5px;color:var(--green-ink);padding:2px 6px;border-radius:5px}
+#col-pop .cp-f button:last-child{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1375,8 +1451,7 @@ table.wtab tr:hover td{background:transparent;color:var(--body-c)}
       <button data-r="app" class="on">One row per application</button>
       <button data-r="site">One row per site</button>
     </span>
-    <button type="button" id="sla-col" class="sla-sw" role="switch" aria-checked="true"
-      title="Show or hide the 95-day SLA column"><span class="sw" aria-hidden="true"><i></i></span><span>SLA</span></button>
+    <button type="button" id="col-rec" class="col-btn" data-colbtn="1" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15M14.5 4.5v15"/></svg>Columns <span class="col-n"></span></button>
     <span class="rowmode-note">Applications that share a reference base (e.g. MX-Q2-26-030-01 and -02) or a project name are the same site &mdash; merging them shows the full site cost on one line.</span>
   </div>
   <div class="tablewrap">
@@ -1415,6 +1490,8 @@ table.wtab tr:hover td{background:transparent;color:var(--body-c)}
 <div class="loadchip" id="loadchip"><span class="lc-ring"></span><span class="lc-txt" id="loadchip-t"></span><span class="lc-pct" id="loadchip-p"></span></div>
 <div class="toast" id="toast"></div>
 
+<div id="xf-pop" role="dialog" aria-label="Column filter"></div>
+<div id="col-pop" role="dialog" aria-label="Show columns"></div>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mo-title">
   <div class="veil" data-close></div>
   <div class="mbox">
@@ -1425,8 +1502,7 @@ table.wtab tr:hover td{background:transparent;color:var(--body-c)}
         <div class="msub" id="mo-sub"></div>
       </div>
       <div class="mact">
-        <button type="button" id="mo-sla" class="sla-sw" role="switch" aria-checked="true"
-          title="Show or hide the 95-day SLA column"><span class="sw" aria-hidden="true"><i></i></span><span>SLA</span></button>
+        <button type="button" id="col-mo" class="col-btn" data-colbtn="1" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15M14.5 4.5v15"/></svg>Columns <span class="col-n"></span></button>
         <button class="ghost" id="mo-csv">CSV</button>
         <button class="mclose" data-close>Close</button>
       </div>
@@ -1582,7 +1658,7 @@ function setTheme(t){
   document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.remove());
   const tc=document.createElement('meta');
   tc.setAttribute('name','theme-color');
-  tc.setAttribute('content', theme==='dark' ? '#090B12' : '#DFE3E9');
+  tc.setAttribute('content', theme==='dark' ? '#090B12' : '#D6D3CB');
   document.head.appendChild(tc);
   ['theme','gate-theme'].forEach(id=>{
     const el=document.getElementById(id);
@@ -1708,6 +1784,7 @@ function assignVendorCost(rows){
       r.shared = list.length;
       r.hostRef = host.ref;
       r.isHost = r === host;
+      r.sib = list.map(x => x.ref);
     });
     [['cad','costC','modeC'], ['seb','costS','modeS'], ['auto','costA','modeA']].forEach(([b, ck, mk]) => {
       const sum = k => list.reduce((s,r) => s + r[b][k], 0);
@@ -1883,7 +1960,7 @@ function state(r){
   return 'mohon';
 }
 const STLBL = {cpc:'CPC complete', wp:'Permit approved', il:'Wayleave approved', mohon:'In application', drop:'Dropped'};
-const STTAG = {cpc:'ok', wp:'sub', il:'exp', mohon:'nd', drop:'drop'};
+const STTAG = {cpc:'s1', wp:'s2', il:'s3', mohon:'s4', drop:'sdrop'};
 
 /* ---- keadaan ---- */
 const BASIS_LBL = {cad:'proposed', seb:'actual', auto:'actual where recorded, otherwise proposed'};
@@ -2234,13 +2311,10 @@ function drawScorecard(){
     <td class="num">${fmt(amtT)}</td><td class="num">${fmt(costT)}</td>
     <td class="num">${fmt(margT)}</td><td class="num">${amtT ? (margT/amtT*100).toFixed(1) + '%' : '—'}</td>
     <td class="num">100%</td><td colspan="5"></td></tr>`;
-  $('vhead').querySelectorAll('th').forEach(th => th.onclick = () => {
-    const k = th.dataset.k;
-    if(vSort === k) vDir *= -1; else { vSort = k; vDir = k === 'v' ? 1 : -1; }
-    drawScorecard();
-  });
   $('vbody').querySelectorAll('tr').forEach(tr => tr.onclick = () =>
     openList({eyebrow:'Vendor', title:tr.dataset.v, rows:R.filter(r => r.v === tr.dataset.v)}));
+  $('vhead').innerHTML = VCOLS.map(([k,l]) => `<th data-k="${k}">${l}</th>`).join('');
+  xfTable('sc', $('vhead'), $('vbody'));
 }
 
 /* ---- matriks vendor × kategori ---- */
@@ -2269,6 +2343,7 @@ function drawMatrix(){
     openList({eyebrow:'Vendor × category', title:v + ' — ' + cat.l,
               rows:R.filter(r => r.v === v && val(r,k) > 0), cat:k, sort:'cat'});
   });
+  xfTable('mx', $('mhead2'), $('mbody2'));
 }
 
 /* ---- pecahan telco / daerah / tahun ---- */
@@ -2281,13 +2356,20 @@ function groupRows(target, key, label){
   }
   const list = [...m.values()].sort((a,b) => key === 'y' ? String(a.g).localeCompare(String(b.g)) : b.t - a.t);
   const max = Math.max(1, ...list.map(o => o.t));
-  $(target).innerHTML = list.map(o => `
-    <button class="brow" data-g="${esc(o.g)}">
+  const KL = {t:'Telco', d:'District', y:'Year'}[key] || label;
+  $(target).innerHTML = (list.length ? `<div class="xf-lhead"><span data-k="g">${esc(KL)}</span><span data-k="m">Metres</span><span data-k="c">Vendor cost</span><span data-k="n">Sites</span></div>` : '') +
+    list.map(o => `
+    <button class="brow" data-g="${esc(o.g)}" data-c0="${esc(o.g)}" data-c1="${km(o.m)}" data-c2="${rm(o.rmv)}" data-c3="${fmt(o.n)}">
       <span class="sl">${esc(o.g)}</span>
       <span class="bar2"><i style="width:${o.t/max*100}%"></i></span>
       <span class="n">${km(o.m)}<em>${rm(o.rmv)}</em></span>
     </button>
     <div class="catsub">${fmt(o.n)} sites</div>`).join('') || '<div class="pbm-empty">No data.</div>';
+  const box = $(target), items = [...box.querySelectorAll('.brow')];
+  items.forEach(b => { b._xfTail = b.nextElementSibling && b.nextElementSibling.classList.contains('catsub') ? b.nextElementSibling : null; });
+  const lh = box.querySelector('.xf-lhead');
+  if(lh) xfEnhance({key:'grp-' + key, heads:[...lh.children], items, container:box,
+                    get:(b,i) => b.dataset['c' + i] || ''});
   $(target).querySelectorAll('.brow').forEach(b => b.onclick = () => {
     const g = b.dataset.g;
     openList({eyebrow:label, title:g,
@@ -2450,7 +2532,7 @@ function mergeSites(R){
 const COLS = [
   ['no','No'], ['ref','Reference'], ['np','Project name'], ['v','Vendor'], ['t','Telco'],
   ['d','District'], ['pbm','Authority'], ['jc','Proposed (m)'], ['js','Actual (m)'], ['amt','Claim (RM)'], ['cost','Cost (RM)'], ['margin','Margin (RM)'],
-  ['state','Status'], ['st','Work start']
+  ['state','Status'], ['s95','95-day SLA'], ['st','Work start'], ['kil','Wayleave approved'], ['kwp','Permit approved']
 ];
 const tagFor = r => `<span class="tag ${STTAG[r.state]}">${STLBL[r.state]}</span>`;
 const slaFor = r => r.s95 === 'Within SLA' ? '<span class="tag ok">Within SLA</span>'
@@ -2461,7 +2543,7 @@ const dstr = s => s ? s.split('-').reverse().join('/') : '—';
 function cellFor(r, k){
   switch(k){
     case 'no':  return `<td class="rno">${r.no}</td>`;
-    case 'np':  return `<td class="proj">${esc(r.np)}</td>`;
+    case 'np':  return `<td class="proj"><span class="pj"><span class="pj-n" title="${esc(r.np)}">${esc(r.np)}</span>${(!r.merged && r.shared > 1) ? `<span class="apps-tag" title="Same site: ${esc((r.sib || []).join(', '))}">${r.shared} apps</span>` : ''}</span></td>`;
     case 'jc': case 'js': return `<td class="num">${fmt(r[k])}</td>`;
     case 'amt': return `<td class="num">${fmt(amt(r))}</td>`;
     case 'cost': return `<td class="num">${fmt(cost(r))}${(!r.merged && r.shared > 1) ? `<span class="sub2 shr">${costNote(r)}</span>` : ''}${r.merged ? `<span class="sub2 shr">${r.shared} applications</span>` : ''}</td>`;
@@ -2469,7 +2551,8 @@ function cellFor(r, k){
     case 'state': return `<td>${tagFor(r)}</td>`;
     case 's95': return `<td>${slaFor(r)}</td>`;
     case 'st': case 'kil': case 'kwp': return `<td class="dt">${dstr(r[k])}</td>`;
-    case 'v': case 't': return `<td class="txt">${esc(r[k])}</td>`;
+    case 'v': return `<td class="txt">${esc(r.v)}</td>`;
+    case 't': { const tk = telcoKey(r.t); return `<td class="txt" title="${esc(r.t)}">${esc(tk === 'Others' ? r.t : (TELCO_LABEL[tk] || tk))}</td>`; }
     case 'd': case 'pbm': return `<td class="auth">${esc(r[k])}</td>`;
     default:    return `<td>${esc(r[k])}</td>`;
   }
@@ -2499,31 +2582,193 @@ function sortRows(R, key, dir){
   });
 }
 /* suis SLA: tunjuk / sorok lajur 95-day SLA dalam senarai tapak */
-let SHOW_SLA = true;
-try{ SHOW_SLA = localStorage.getItem('vd-sla-col') !== 'off'; }catch(e){}
-const slaCols = C => SHOW_SLA ? C : C.filter(([k]) => k !== 's95');
+/* ---- lajur yang dipaparkan (butang Columns); No, Reference, Project name sentiasa ada ---- */
+const COL_LOCK = ['no','ref','np'];
+const COL_ALL = [['v','Vendor'], ['t','Telco'], ['d','District'], ['pbm','Authority'], ['jc','Proposed (m)'], ['js','Actual (m)'],
+  ['amt','Claim (RM)'], ['cost','Cost (RM)'], ['margin','Margin (RM)'], ['state','Status'], ['s95','95-day SLA'],
+  ['st','Work start'], ['kil','Wayleave approved'], ['kwp','Permit approved']];
+const COL_DEFAULT_HIDDEN = ['kil','kwp'];
+let COL_HIDDEN;
+try{
+  const saved = localStorage.getItem('vd-cols-hidden');
+  COL_HIDDEN = new Set(saved ? JSON.parse(saved) : COL_DEFAULT_HIDDEN);
+  if(!saved && localStorage.getItem('vd-sla-col') === 'off') COL_HIDDEN.add('s95');
+}catch(e){ COL_HIDDEN = new Set(COL_DEFAULT_HIDDEN); }
+const slaCols = C => C.filter(([k]) => COL_LOCK.includes(k) || CATS.some(c => c.k === k) || !COL_HIDDEN.has(k));
+const NUMK = ['no','jc','js','amt','cost','margin','st','kil','kwp','hdd','tju','tpr','isa'];
 function drawTable(){
-  if(!SHOW_SLA && sortKey === 's95'){ sortKey = 'no'; sortDir = -1; }
+  if(COL_HIDDEN.has(sortKey)){ sortKey = 'no'; sortDir = 1; }
   const COLS_V = slaCols(COLS);
   const base = rowMode === 'site' ? mergeSites(rows(null)) : rows(null);
   const R = sortRows(base, sortKey, sortDir);
-  $('thead').innerHTML = COLS_V.map(([k,l]) =>
-    `<th data-k="${k}">${l}${sortKey === k ? `<span class="ar">${sortDir < 0 ? '▾' : '▴'}</span>` : ''}</th>`).join('');
+  $('thead').innerHTML = COLS_V.map(([k,l]) => `<th data-k="${k}">${l}</th>`).join('');
   $('tbody').innerHTML = R.map(r =>
     `<tr class="rowlink" data-no="${r.no}">${COLS_V.map(([k]) => cellFor(r,k)).join('')}${cardCell(r)}</tr>`).join('');
   $('empty').style.display = R.length ? 'none' : 'block';
   $('count').innerHTML = `<b>${fmt(R.length)}</b> ${rowMode === 'site' ? 'sites' : 'applications'} <span class="tot-all">/ ${fmt(DATA.rows.length)} total</span> · ${km(R.reduce((s,r)=>s+tot(r),0))} m · ${rm(R.reduce((s,r)=>s+amt(r),0))}`;
   $('tab-rec-n').textContent = fmt(R.length);
-  $('thead').querySelectorAll('th').forEach(th => th.onclick = () => {
-    const k = th.dataset.k;
-    if(sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = ['jc','js','no','amt','cost','margin','st','kil','kwp'].includes(k) ? -1 : 1; }
-    drawTable();
-  });
+  const recCount = list => {
+    const L = list ? list.map(tr => R.find(x => x.no === +tr.dataset.no)).filter(Boolean) : R;
+    const xs = XF.S['rec-' + rowMode] || {f:{}, s:null};
+    const lbl = k => (COLS.find(c => c[0] === k) || [k, k])[1];
+    const fOn = Object.keys(xs.f).map(lbl);
+    $('count').innerHTML = `<b>${fmt(L.length)}</b> ${rowMode === 'site' ? 'sites' : 'applications'} <span class="tot-all">/ ${fmt(DATA.rows.length)} total</span> · ${km(L.reduce((s,r)=>s+tot(r),0))} m · ${rm(L.reduce((s,r)=>s+amt(r),0))}` +
+      (fOn.length ? ` · <span class="f-on">filters on: ${esc(fOn.join(', '))}</span>` : '') +
+      (xs.s ? ` · <span class="tot-all">sorted by ${esc(lbl(xs.s.id))}, ${xs.s.d < 0 ? 'largest first' : 'smallest first'}</span>` : '');
+    $('tab-rec-n').textContent = fmt(L.length);
+    $('empty').style.display = L.length ? 'none' : 'block';
+  };
+  xfTable('rec-' + rowMode, $('thead'), $('tbody'), recCount);
+  const tw = $('thead').closest('.tablewrap');
+  if(tw && !tw._sx){ tw._sx = 1; tw.addEventListener('scroll', () => tw.classList.toggle('scrolled-x', tw.scrollLeft > 4), {passive:true}); }
   $('tbody').querySelectorAll('tr').forEach(tr => tr.onclick = () => {
     const row = R.find(x => x.no === +tr.dataset.no);
     if(row && row.merged) openList({eyebrow:'Site · ' + row.shared + ' applications', title:row.np, rows:row.parts});
     else openDetail(DATA.rows.find(r => r.no === +tr.dataset.no));
   });
+}
+
+
+/* ════ XF: susun & tapis setiap lajur (gaya Excel) untuk jadual dan senarai ════
+   cfg: {key, heads:[el...], items:[el...], container, get:(item,i)=>text, onChange?:(visible)=>void}
+   Keadaan disimpan ikut key, jadi kekal bila jadual dilukis semula. */
+const XF = {S:{}, cur:null};
+const xfNum = t => {
+  const s = String(t).trim();
+  let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(m) return +(m[3] + m[2].padStart(2,'0') + m[1].padStart(2,'0'));
+  const c = s.replace(/^RM\s*/i,'').replace(/\s*(m|%)$/i,'').replace(/,/g,'').trim();
+  return /^-?\d+(\.\d+)?$/.test(c) ? +c : null;
+};
+const xfCmp = (a,b) => {
+  const x = xfNum(a), y = xfNum(b);
+  if(x !== null && y !== null) return x - y;
+  if(x !== null) return -1; if(y !== null) return 1;
+  return String(a).localeCompare(String(b), 'en', {numeric:true, sensitivity:'base'});
+};
+const XF_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>';
+function xfState(key){ return XF.S[key] || (XF.S[key] = {f:{}, s:null}); }
+function xfReset(key){ delete XF.S[key]; }
+function xfEnhance(cfg){
+  const st = xfState(cfg.key);
+  const val = (it,i) => { const v = cfg.get(it,i); return v === '' || v == null ? '(Blanks)' : v; };
+  cfg.val = val;
+  cfg.ids = cfg.heads.map((h,i) => h ? (h.dataset.k || (h.dataset.xfLabel || h.textContent).trim()) || String(i) : String(i));
+  cfg.heads.forEach((h,i) => {
+    if(!h || h.dataset.xfNo != null) return;
+    const label = h.dataset.xfLabel || h.innerHTML;
+    h.dataset.xfLabel = label;
+    const id = cfg.ids[i];
+    const on = st.f[id] || (st.s && st.s.id === id);
+    h.innerHTML = `<span class="xf-h"><span class="xf-lbl">${label}</span>` +
+      (st.s && st.s.id === id ? `<span class="xf-ar">${st.s.d < 0 ? '▼' : '▲'}</span>` : '') +
+      `<button type="button" class="xf-btn${on ? ' on' : ''}" aria-label="Sort and filter this column">${XF_ICO}</button></span>`;
+    h.onclick = null;
+    h.querySelector('.xf-lbl').onclick = e => {            /* klik tajuk = susun */
+      e.stopPropagation();
+      st.s = (st.s && st.s.id === id) ? {id, d:-st.s.d} : {id, d: cfg.items.length && xfNum(val(cfg.items[0],i)) !== null ? -1 : 1};
+      xfApply(cfg); xfEnhanceHeads(cfg);
+    };
+    h.querySelector('.xf-btn').onclick = e => { e.stopPropagation(); xfOpen(cfg, i, e.currentTarget); };
+  });
+  xfApply(cfg);
+}
+function xfEnhanceHeads(cfg){ cfg.heads.forEach(h => { if(h && h.dataset.xfLabel){ h.innerHTML = h.dataset.xfLabel; delete h.dataset.xfLabel; } }); xfEnhance(cfg); }
+function xfPass(cfg, it, skip){
+  const st = xfState(cfg.key);
+  for(const id in st.f){
+    if(id === skip) continue;
+    const i = cfg.ids.indexOf(id); if(i < 0) continue;      /* lajur tersorok: abaikan */
+    if(!st.f[id].has(cfg.val(it, i))) return false;
+  }
+  return true;
+}
+function xfApply(cfg){
+  const st = xfState(cfg.key);
+  let items = cfg.items;
+  const si = st.s ? cfg.ids.indexOf(st.s.id) : -1;
+  if(si >= 0){
+    const i = si, d = st.s.d;
+    items = [...items].sort((a,b) => {
+      const x = cfg.val(a,i), y = cfg.val(b,i);
+      const bx = x === '(Blanks)' || x === '—', by = y === '(Blanks)' || y === '—';
+      if(bx || by) return bx - by;                         /* kosong sentiasa di bawah */
+      return xfCmp(x, y) * d;
+    });
+    items.forEach(it => { cfg.container.appendChild(it); if(it._xfTail) cfg.container.appendChild(it._xfTail); });
+  }
+  const vis = [];
+  cfg.items.forEach(it => { const ok = xfPass(cfg, it, null); it.hidden = !ok; if(it._xfTail) it._xfTail.hidden = !ok; if(ok) vis.push(it); });
+  if(cfg.onChange) cfg.onChange(vis.length === cfg.items.length ? null : vis);
+}
+function xfOpen(cfg, i, btn){
+  const pop = $('xf-pop'), st = xfState(cfg.key), id = cfg.ids[i];
+  const pool = cfg.items.filter(it => xfPass(cfg, it, id));
+  const cnt = new Map(); pool.forEach(it => { const v = cfg.val(it,i); cnt.set(v, (cnt.get(v) || 0) + 1); });
+  const vals = [...cnt.keys()].sort(xfCmp);
+  const sel = st.f[id] ? new Set([...st.f[id]].filter(v => cnt.has(v))) : new Set(vals);
+  const isNum = vals.length && vals.every(v => v === '(Blanks)' || xfNum(v) !== null);
+  const LIM = 400;
+  let q = '';
+  const draw = () => {
+    const shown = vals.filter(v => !q || v.toLowerCase().includes(q));
+    const allOn = shown.length && shown.every(v => sel.has(v));
+    pop.querySelector('.xl').innerHTML =
+      `<label class="all"><input type="checkbox" data-all="1"${allOn ? ' checked' : ''}> (Select all${q ? ' results' : ''})</label>` +
+      shown.slice(0, LIM).map(v => `<label><input type="checkbox" data-v="${esc(v)}"${sel.has(v) ? ' checked' : ''}> <span>${esc(v)}</span><span class="c">${fmt(cnt.get(v))}</span></label>`).join('') +
+      (shown.length > LIM ? `<div class="xn">Showing ${LIM} of ${fmt(shown.length)} · type to narrow down</div>` : '') +
+      (!shown.length ? '<div class="xn">No matches</div>' : '');
+    pop.querySelectorAll('.xl input').forEach(cb => cb.onchange = () => {
+      if(cb.dataset.all){ shown.forEach(v => cb.checked ? sel.add(v) : sel.delete(v)); draw(); }
+      else { cb.checked ? sel.add(cb.dataset.v) : sel.delete(cb.dataset.v); draw(); }
+    });
+  };
+  const sd = st.s && st.s.id === id ? st.s.d : 0;
+  pop.innerHTML =
+    `<div class="xs">
+       <button type="button" data-d="1" class="${sd === 1 ? 'on' : ''}">${isNum ? 'Sort smallest to largest' : 'Sort A to Z'}</button>
+       <button type="button" data-d="-1" class="${sd === -1 ? 'on' : ''}">${isNum ? 'Sort largest to smallest' : 'Sort Z to A'}</button>
+     </div>
+     <input type="search" placeholder="Search" aria-label="Search values">
+     <div class="xl"></div>
+     <div class="xb"><button type="button" class="ghost2" data-x="clear">Clear filter</button><button type="button" data-x="ok">OK</button></div>`;
+  draw();
+  pop.querySelectorAll('.xs button').forEach(b => b.onclick = () => {
+    st.s = {id, d:+b.dataset.d}; xfClose(); xfApply(cfg); xfEnhanceHeads(cfg);
+  });
+  const qi = pop.querySelector('input[type=search]');
+  qi.oninput = () => { q = qi.value.trim().toLowerCase(); draw(); };
+  pop.querySelector('[data-x="clear"]').onclick = () => { delete st.f[id]; xfClose(); xfApply(cfg); xfEnhanceHeads(cfg); };
+  pop.querySelector('[data-x="ok"]').onclick = () => {
+    if(sel.size === vals.length) delete st.f[id]; else st.f[id] = new Set(sel);
+    xfClose(); xfApply(cfg); xfEnhanceHeads(cfg);
+  };
+  const r = btn.getBoundingClientRect();
+  pop.classList.add('on');
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.max(10, Math.min(r.left, innerWidth - w - 10)) + 'px';
+  pop.style.top = (r.bottom + 6 + h > innerHeight ? Math.max(10, r.top - h - 6) : r.bottom + 6) + 'px';
+  XF.cur = cfg; setTimeout(() => qi.focus(), 0);
+}
+function xfClose(){ $('xf-pop').classList.remove('on'); XF.cur = null; }
+document.addEventListener('mousedown', e => {
+  const pop = $('xf-pop');
+  if(pop.classList.contains('on') && !pop.contains(e.target) && !e.target.closest('.xf-btn')) xfClose();
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('xf-pop').classList.contains('on')){ e.stopPropagation(); xfClose(); } }, true);
+window.addEventListener('scroll', () => { if($('xf-pop').classList.contains('on')) xfClose(); }, true);
+/* jadual biasa: ambil teks utama setiap sel */
+const xfCellText = (tr,i) => {
+  const td = tr.cells[i]; if(!td) return '';
+  const f = td.firstChild;
+  return ((f && f.nodeType === 3 && f.textContent.trim()) ? f.textContent : td.textContent).trim().replace(/\s+/g,' ');
+};
+function xfTable(key, headRow, body, onChange){
+  const heads = [...headRow.children];
+  const first = [...body.rows].find(tr => tr.cells.length > 1);
+  if(first) heads.forEach((h,i) => { const td = first.cells[i]; if(td && (td.classList.contains('num') || td.classList.contains('dt'))) h.classList.add('num'); });
+  const items = [...body.rows].filter(tr => tr.cells.length > 1);
+  xfEnhance({key, heads, items, container: body, get: xfCellText, onChange});
 }
 
 /* ---- popup senarai tapak ---- */
@@ -2537,9 +2782,8 @@ function moCols(cat){
 function openList(cfg){
   const cat = cfg.cat || null;
   let R = cfg.rows;
-  if(cfg.sort === 'cat' && cat) R = [...R].sort((a,b) => val(b,cat) - val(a,cat));
-  else if(cfg.sort) R = sortRows(R, cfg.sort, -1);
-  else R = [...R].sort((a,b) => tot(b) - tot(a));
+  R = [...R].sort((a,b) => a.no - b.no);              /* semua senarai ikut No secara lalai */
+  if(!MO || MO.cfg !== cfg) xfReset('mo');          /* senarai baru = penapis lajur kosong */
   MO = {rows:R, cat, title:cfg.title, cfg};
   const cols = moCols(cat);
   $('mo-eyebrow').textContent = cfg.eyebrow || 'Site list';
@@ -2555,6 +2799,9 @@ function openList(cfg){
     || `<tr><td colspan="${cols.length}"><div class="pbm-empty">No sites.</div></td></tr>`;
   $('mo-count').innerHTML = `<b>${fmt(R.length)}</b> sites`;
   $('modal').classList.add('show');
+  xfTable('mo', $('mo-thead'), $('mo-rows'), list => {
+    $('mo-count').innerHTML = list ? `<b>${fmt(list.length)}</b> of ${fmt(R.length)} sites <span style="opacity:.7">(column filters on)</span>` : `<b>${fmt(R.length)}</b> sites`;
+  });
   $('mo-rows').querySelectorAll('tr.rowlink').forEach(tr => tr.onclick = () => {
     closeModal(); openDetail(DATA.rows.find(r => r.no === +tr.dataset.no));
   });
@@ -2941,15 +3188,42 @@ function drawReport(){
 })();
 
 (function(){
-  const sw = [$('sla-col'), $('mo-sla')].filter(Boolean);
-  const paint = () => sw.forEach(b => b.setAttribute('aria-checked', SHOW_SLA ? 'true' : 'false'));
-  paint();
-  sw.forEach(b => b.addEventListener('click', () => {
-    SHOW_SLA = !SHOW_SLA; paint();
-    try{ localStorage.setItem('vd-sla-col', SHOW_SLA ? 'on' : 'off'); }catch(e){}
+  const pop = $('col-pop');
+  const paint = () => document.querySelectorAll('.col-btn .col-n').forEach(el => {
+    const shown = COL_ALL.filter(([k]) => !COL_HIDDEN.has(k)).length;
+    el.textContent = (shown + COL_LOCK.length) + '/' + (COL_ALL.length + COL_LOCK.length);
+    el.closest('.col-btn').classList.toggle('on', COL_HIDDEN.size > 0);
+  });
+  const save = () => {
+    try{ localStorage.setItem('vd-cols-hidden', JSON.stringify([...COL_HIDDEN])); }catch(e){}
+    paint();
     if(DATA) drawTable();
-    if(MO && MO.cfg && $('modal').classList.contains('show')) openList(MO.cfg);   /* lukis semula senarai popup */
+    if(MO && MO.cfg && $('modal').classList.contains('show')) openList(MO.cfg);
+  };
+  const draw = () => {
+    pop.innerHTML = `<span class="cp-h">Show columns</span>` +
+      `<div class="cp-lock">No, Reference and Project name are always shown</div>` +
+      COL_ALL.map(([k,l]) => `<label><input type="checkbox" data-k="${k}"${COL_HIDDEN.has(k) ? '' : ' checked'}> ${l}</label>`).join('') +
+      `<div class="cp-f"><button type="button" data-a="all">Show all</button><button type="button" data-a="reset">Reset</button></div>`;
+    pop.querySelectorAll('input').forEach(cb => cb.onchange = () => {
+      cb.checked ? COL_HIDDEN.delete(cb.dataset.k) : COL_HIDDEN.add(cb.dataset.k); save();
+    });
+    pop.querySelector('[data-a="all"]').onclick = () => { COL_HIDDEN.clear(); save(); draw(); };
+    pop.querySelector('[data-a="reset"]').onclick = () => { COL_HIDDEN = new Set(COL_DEFAULT_HIDDEN); save(); draw(); };
+  };
+  document.querySelectorAll('.col-btn').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    if(pop.classList.contains('on') && pop._btn === b){ pop.classList.remove('on'); return; }
+    draw(); pop._btn = b; pop.classList.add('on');
+    const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    pop.style.left = Math.max(10, Math.min(r.right - w, innerWidth - w - 10)) + 'px';
+    pop.style.top = (r.bottom + 6 + h > innerHeight ? Math.max(10, r.top - h - 6) : r.bottom + 6) + 'px';
   }));
+  document.addEventListener('mousedown', e => {
+    if(pop.classList.contains('on') && !pop.contains(e.target) && !e.target.closest('.col-btn')) pop.classList.remove('on');
+  });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && pop.classList.contains('on')){ e.stopPropagation(); pop.classList.remove('on'); } }, true);
+  paint();
 })();
 
 $('rep-yr').addEventListener('change',  e => { REP.yr  = e.target.value; repSave(); drawReport(); });
