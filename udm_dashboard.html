@@ -1316,16 +1316,17 @@
   color-scheme:light;
 }
 html[data-theme="dark"]{
-  --bg:#0E1320; --panel-bg:#161B29; --panel-2:#1A2030;
-  --panel-border:rgba(255,255,255,.09); --panel-border-2:rgba(255,255,255,.17);
-  --text-light:#E7ECF5; --text-dim:#B3BCCC; --text-muted:#8B95A7;
-  --accent:#4FC181; --accent-soft:rgba(79,193,129,.16); --attn:#4FC181;
+  /* Charcoal: neutral greys so the data colours carry the page */
+  --bg:#121212; --panel-bg:#1C1C1C; --panel-2:#232323;
+  --panel-border:rgba(255,255,255,.08); --panel-border-2:rgba(255,255,255,.16);
+  --text-light:#EDEDED; --text-dim:#C4C4C4; --text-muted:#9A9A9A;
+  --accent:#F2B705; --accent-soft:rgba(242,183,5,.14); --attn:#F2B705;
   --fibre:#4FC181; --fibre-deep:#3FA86E; --signal:#4FC181;
-  --chart:#7AA2F7; --chart-soft:#4A5568; --focus:#7AA2F7;
+  --chart:#4FC181; --chart-soft:#5A5A5A; --focus:#4FC181;
   --ov:rgba(255,255,255,.06); --ov-soft:rgba(255,255,255,.03);
   --drafter-adam:#4FC181; --drafter-intan:#B08AF0; --drafter-nabihah:#7AA2F7;
   --drafter-nasuha:#EF7B6E; --drafter-syafiqa:#E0A144; --drafter-wan:#F472B6;
-  --ink:#0B0F1A; --ink-2:#161B29; --ink-3:#1F2638;
+  --ink:#1A1A1A; --ink-2:#232323; --ink-3:#2C2C2C;
   color-scheme:dark;
 }
 body{font-family:var(--body);background:var(--bg);color:var(--text-light);
@@ -1369,6 +1370,10 @@ body{font-family:var(--body);background:var(--bg);color:var(--text-light);
   background:var(--ink-2) !important;border:1px solid rgba(255,255,255,.14) !important;
   color:#F1F4FA !important;border-radius:8px !important;padding:8px 10px !important;font-size:13px !important}
 .sidebar .side-select option{background:#1D2540;color:#F1F4FA}
+html[data-theme="dark"] .sidebar{--panel-bg:#232323;--panel-2:#232323;background:#1A1A1A !important;border-right:1px solid rgba(255,255,255,.06) !important}
+html[data-theme="dark"] .sidebar .side-select option{background:#232323}
+html[data-theme="dark"] .sidebar .ms-dropdown-panel{background:#232323 !important}
+html[data-theme="dark"] #udmGateOverlay .gleft{background:#1A1A1A !important}
 .sidebar .ms-dropdown-panel{background:#1D2540 !important;border-color:rgba(255,255,255,.18) !important}
 .sidebar .ms-option{color:#DDE3EE}
 .sidebar .ms-option input{accent-color:#2E9E52}
@@ -1486,7 +1491,7 @@ footer.note{color:var(--text-muted) !important;font-size:12px !important;margin-
   --g-green:#258A50; --g-amber:#B45309;
   background:var(--bg) !important;font-family:var(--body) !important}
 html[data-theme="dark"] #udmGateOverlay{
-  --g-surface:#161B29; --g-surface2:#161B29; --g-ink:#E7ECF5; --g-dim:#B3BCCC; --g-faint:#8B95A7;
+  --g-surface:#1C1C1C; --g-surface2:#1C1C1C; --g-ink:#EDEDED; --g-dim:#C4C4C4; --g-faint:#9A9A9A;
   --g-line:rgba(255,255,255,.09); --g-line2:rgba(255,255,255,.2); --g-green:#4FC181}
 #udmGateOverlay .gbox{border-radius:18px !important;overflow:hidden;border:0 !important;
   box-shadow:0 40px 90px -50px rgba(14,19,32,.5) !important;grid-template-columns:1fr 1fr}
@@ -1529,6 +1534,39 @@ html[data-theme="dark"] #udmGateOverlay{
   #udmGateOverlay .gbox{grid-template-columns:1fr !important}
   #udmGateOverlay h1{font-size:30px !important}
 }
+
+/* ── gate: one primary action, new file second, the rest as links ── */
+#udmGateOverlay .gright{justify-content:flex-start !important}
+#udmGateOverlay .gcont{border:1px solid var(--g-line2);border-radius:14px;padding:18px 18px 16px;background:var(--panel-2);margin-top:4px}
+#udmGateOverlay .gc-lbl{font:600 12px var(--body);color:var(--g-green);margin-bottom:4px}
+#udmGateOverlay .gc-name{font:700 16px var(--body);color:var(--g-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#udmGateOverlay .gc-meta{font:400 12.5px var(--body);color:var(--g-faint);margin-top:3px}
+#udmGateOverlay .gc-go{width:100%;margin-top:14px;padding:11px 14px !important;font-size:14px !important;
+  background:var(--fibre) !important;border-color:var(--fibre) !important;color:#fff !important}
+html[data-theme="dark"] #udmGateOverlay .gc-go{background:var(--chart) !important;border-color:var(--chart) !important;color:var(--vx-on,#09090B) !important}
+#udmGateOverlay .gor{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font:500 12px var(--body);color:var(--g-faint)}
+#udmGateOverlay .gor::before,#udmGateOverlay .gor::after{content:"";flex:1;height:1px;background:var(--g-line)}
+#udmGateOverlay .gdrop{padding:26px 20px !important}
+#udmGateOverlay .gdrop svg{width:28px !important;height:28px !important;margin-bottom:10px !important}
+#udmGateOverlay .gdrop .big{font-size:16px !important}
+#udmGateOverlay .glinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px}
+#udmGateOverlay .glink{background:none;border:0;padding:4px 0;font:500 12.5px var(--body);color:var(--g-dim);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--g-line2)}
+#udmGateOverlay .glink:hover{color:var(--g-ink);text-decoration-color:currentColor}
+#udmGateOverlay .glink[hidden]{display:none}
+#udmGateOverlay .glinknote{font-size:12px !important;color:var(--g-faint);margin:8px 0 0;line-height:1.55}
+
+/* ── saved upload ── */
+#udmGateOverlay .gsaved{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:18px 0 0;padding:12px 14px;border:1px solid var(--g-line2);border-radius:10px;background:var(--panel-2)}
+#udmGateOverlay .gsaved[hidden]{display:none}
+#udmGateOverlay .gs-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+#udmGateOverlay .gs-lbl{font:600 12px var(--body);color:var(--g-green)}
+#udmGateOverlay .gs-name{font:600 13.5px var(--body);color:var(--g-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+#udmGateOverlay .gs-meta{font:400 12px var(--body);color:var(--g-faint)}
+#udmGateOverlay .gs-acts{display:flex;gap:8px}
+#udmGateOverlay #udmSavedOpen{background:var(--fibre) !important;border-color:var(--fibre) !important;color:#fff !important}
+html[data-theme="dark"] #udmGateOverlay #udmSavedOpen{background:var(--chart) !important;border-color:var(--chart) !important;color:var(--vx-on,#09090B) !important}
+.data-source-note{font:400 11.5px var(--body);color:rgba(255,255,255,.55);margin-top:14px;line-height:1.45;word-break:break-word}
 
 /* ── reset filters ── */
 .reset-filters-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:16px 0 0;
@@ -1608,6 +1646,101 @@ html[data-theme="dark"] #udmGateOverlay{
 @media (max-width:520px){
   body .kpi-row{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 }
+
+/* ═══════════ Dark mode: Onyx and gold ═══════════ */
+html[data-theme="dark"][data-dark="onyx"]{
+  --bg:#09090B; --panel-bg:#131316; --panel-2:#18181C;
+  --panel-border:rgba(255,255,255,.07); --panel-border-2:rgba(255,255,255,.14);
+  --text-light:#F2F0EB; --text-dim:#C9C6BF; --text-muted:#8C8A85;
+  --chart:#C9A962; --chart-soft:#55534E; --prog:#F2F0EB; --accent:#E7CF94; --accent-soft:rgba(231,207,148,.13); --attn:#E7CF94;
+  --fibre:#C9A962; --fibre-deep:#B0924F; --focus:#E7CF94;
+  --drafter-adam:#8FBF9F; --drafter-intan:#B3A1DB; --drafter-nabihah:#8FAFD8;
+  --drafter-nasuha:#D9938A; --drafter-syafiqa:#D9B36E; --drafter-wan:#D69BB8;
+  --vx-side:#0F0F12; --vx-side-2:#18181C; --vx-on:#09090B;
+}
+html[data-theme="dark"][data-dark] .sidebar{--panel-bg:var(--vx-side-2);--panel-2:var(--vx-side-2);background:var(--vx-side) !important;border-right:1px solid var(--panel-border) !important}
+html[data-theme="dark"][data-dark] .sidebar .side-select option{background:var(--vx-side-2)}
+html[data-theme="dark"][data-dark] .sidebar .ms-dropdown-panel{background:var(--vx-side-2) !important}
+html[data-theme="dark"][data-dark] .sidebar .side-btn.active{background:var(--chart) !important;color:var(--vx-on) !important}
+html[data-theme="dark"][data-dark] .sidebar .drafter-chip.selected{background:color-mix(in srgb,var(--chart) 20%,transparent) !important;border-color:color-mix(in srgb,var(--chart) 60%,transparent) !important}
+html[data-theme="dark"][data-dark] .reset-filters-btn:not(:disabled){background:color-mix(in srgb,var(--chart) 16%,transparent);border-color:color-mix(in srgb,var(--chart) 55%,transparent);color:var(--text-light)}
+html[data-theme="dark"][data-dark] .reset-filters-btn:focus-visible{outline-color:var(--chart)}
+html[data-theme="dark"][data-dark] #udmGateOverlay{--g-bg:var(--bg);--g-surface:var(--panel-bg);--g-surface2:var(--panel-bg);--g-ink:var(--text-light);--g-dim:var(--text-dim);--g-faint:var(--text-muted);--g-line:var(--panel-border);--g-line2:var(--panel-border-2);--g-green:var(--chart)}
+html[data-theme="dark"][data-dark] #udmGateOverlay .gleft{background:var(--vx-side) !important}
+html[data-theme="dark"][data-dark] #udmGateOverlay #udmGateUseExisting,
+html[data-theme="dark"][data-dark] .pm-btn-primary{background:var(--chart) !important;border-color:var(--chart) !important;color:var(--vx-on) !important}
+html[data-theme="dark"][data-dark] .status-pill.complete{background:color-mix(in srgb,var(--chart) 16%,transparent) !important;color:var(--chart) !important}
+html[data-theme="dark"][data-dark] .status-pill.pending{background:color-mix(in srgb,var(--accent) 14%,transparent) !important;color:var(--accent) !important}
+html[data-theme="dark"][data-dark] .kpi-box .kb-value{font-weight:600 !important}
+
+
+/* ═══════════ Phone and tablet sizing ═══════════ */
+.content-grid > .panel{min-width:0}
+.content-grid > .panel .chart-wrap{min-width:0;max-width:100%}
+.chart-wrap:has(> .svg-scroll){display:block !important;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.chart-wrap > .svg-scroll{display:block}
+@media (max-width:1240px){
+  .kpi-box .kb-label{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.25;min-height:2.5em}
+  .kpi-box.clickable .kb-label{display:block !important}
+}
+@media (max-width:860px){
+  #udmDashboardRoot{flex-direction:column !important}
+  .sidebar{width:100% !important;min-height:0 !important;height:auto !important;position:static !important}
+  .sidebar .brand img.brand-logo{width:150px !important;max-width:150px !important}
+  .content-grid .panel:not(.wide) .chart-wrap{min-height:0 !important}
+  .main{max-width:none !important;width:100% !important}
+  .topbar{align-items:flex-start !important}
+  .topbar h1{white-space:normal !important}
+  .topbar-kpis{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 !important;width:100%}
+  .tk-card{padding:0 10px !important;border-left:1px solid var(--panel-border) !important}
+  .tk-card:first-child{border-left:0 !important;padding-left:0 !important}
+  .tk-card .tk-value{font-size:15px !important;white-space:nowrap}
+  .tk-card .tk-label{font-size:11.5px !important}
+  body .kpi-row .kpi-box:last-child:nth-child(odd){grid-column:1 / -1;border-right:0 !important}
+  .kpi-box .kb-label{min-height:0}
+  .content-grid{grid-template-columns:minmax(0,1fr) !important}
+  .panel{padding:16px 16px 18px !important}
+  .panel.zoomable .zoom-hint{display:none}
+  .ml-mode{margin-right:0}
+  .list-search{gap:8px !important}
+  .list-search input{flex:1 1 100% !important;min-width:0 !important}
+  .modal-box{border-radius:0 !important}
+}
+@media (max-width:520px){
+  .topbar h1{font-size:20px !important}
+  .tk-card .tk-value{font-size:13.5px !important}
+  .kpi-box{padding:12px 13px !important}
+  .kpi-box .kb-value{font-size:22px !important}
+  .panel h2{font-size:15px !important}
+  .ml-head{flex-wrap:wrap}
+  table.list-table{font-size:12.5px !important}
+  #udmGateOverlay{padding:12px !important;align-items:flex-start !important}
+  #udmGateOverlay h1{font-size:26px !important}
+  #udmGateOverlay .glogo{width:160px !important;margin-bottom:22px !important}
+  #udmGateOverlay .gdrop{padding:28px 16px !important}
+  #udmGateOverlay .gs-name{max-width:200px}
+}
+
+/* gate links stay links, whatever older button rules say */
+#udmGateOverlay .glinks .glink,
+html[data-theme="dark"] #udmGateOverlay .glinks .glink,
+html[data-theme="dark"][data-dark] #udmGateOverlay .glinks .glink{
+  background:none !important;border:0 !important;padding:4px 0 !important;border-radius:0 !important;
+  color:var(--g-dim) !important;font:500 12.5px var(--body) !important;letter-spacing:0 !important;text-transform:none !important}
+#udmGateOverlay .glinks .glink:hover{color:var(--g-ink) !important}
+@media (max-width:880px){
+  #udmGateOverlay .gbox{display:flex !important;flex-direction:column}
+  #udmGateOverlay .gright{order:-1;border-bottom:1px solid var(--g-line)}
+  #udmGateOverlay .gfeats,#udmGateOverlay .gdesc{display:none !important}
+  #udmGateOverlay .gleft{padding-top:22px !important;padding-bottom:22px !important}
+  #udmGateOverlay .gleft .gback{display:none !important}
+}
+
+#udmGateOverlay #udmGateUseExisting.glink,
+html[data-theme="dark"] #udmGateOverlay #udmGateUseExisting.glink,
+html[data-theme="dark"][data-dark] #udmGateOverlay #udmGateUseExisting.glink{background:none !important;border:0 !important;color:var(--g-dim) !important;padding:4px 0 !important}
+#udmGateOverlay #udmGateUseExisting.glink:hover{color:var(--g-ink) !important}
+#udmGateOverlay .gc-name{white-space:normal !important;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1652,22 +1785,30 @@ html[data-theme="dark"] #udmGateOverlay{
       <button type="button" class="theme-toggle gate-toggle" aria-pressed="false">
         <span class="tt-icon">&#9788;</span><span class="tt-text">Dark mode</span>
       </button>
+      <div class="gcont" id="udmContinue">
+        <div class="gc-lbl" id="udmContLbl">Continue with</div>
+        <div class="gc-name" id="udmContName">Built-in copy</div>
+        <div class="gc-meta" id="udmContMeta"></div>
+        <button type="button" class="gbtn gc-go" id="udmContGo">Open dashboard</button>
+      </div>
+      <div class="gor"><span>or upload a new file</span></div>
       <div class="gdrop" id="udmDropZone">
         <svg viewBox="0 0 48 48" stroke-linecap="square"><path d="M24 31V9m0 0l-8 8m8-8l8 8"/><path d="M9 29v10h30V29"/></svg>
-        <div class="big">Drop your Excel file here</div>
-        <div class="small">drag it in to link it &middot; or click to browse</div>
+        <div class="big">Upload a new file</div>
+        <div class="small">drop it here or click to choose &middot; .xlsx</div>
       </div>
-      <input type="file" id="udmGateFileInput" accept=".xlsx,.xls" style="display:none;">
-      <div class="gacts"><button type="button" class="gbtn" id="udmGateChooseFile">Browse file</button><button type="button" class="gbtn" id="udmGateUseExisting">Use existing data</button></div>
-      <div class="glinkrow" id="udmLinkRow">
-        <div class="glinked" id="udmLinked" hidden>
-          <span class="gl-lbl">Linked</span>
-          <span class="gl-name" id="udmLinkedName"></span>
-          <button type="button" class="gbtn gl-btn" id="udmLinkGo">Load latest</button>
-          <button type="button" class="gbtn gl-btn" id="udmLinkClear">Unlink</button>
-        </div>
-        <button type="button" class="gbtn" id="udmLinkPick">Link a file &amp; remember it</button>
-        <p class="glinknote">Drag the tracker in from File Explorer, or pick it here. Choose <b>Allow on every visit</b> and this dashboard reloads the latest saved version by itself. The file still never leaves this machine.</p>
+      <input type="file" id="udmGateFileInput" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="display:none;">
+      <div class="glinks" id="udmLinkRow">
+        <button type="button" class="glink" id="udmLinkPick">Link a file and remember it</button>
+        <button type="button" class="glink" id="udmLinkClear" hidden>Unlink</button>
+        <button type="button" class="glink" id="udmSavedForget" hidden>Remove saved copy</button>
+        <button type="button" class="glink" id="udmGateUseExisting">Use built-in data</button>
+      </div>
+      <p class="glinknote" id="udmLinkNote">A linked file opens at its latest saved version each visit (Chrome or Edge on a computer). An uploaded file is kept on this device until you upload another.</p>
+      <div hidden>
+        <button type="button" id="udmGateChooseFile"></button>
+        <div id="udmLinked" hidden><span id="udmLinkedName"></span><button type="button" id="udmLinkGo"></button></div>
+        <div id="udmSaved" hidden><span id="udmSavedName"></span><span id="udmSavedMeta"></span><button type="button" id="udmSavedOpen"></button></div>
       </div>
       <div class="gstatus" id="udmGateStatus"></div><div class="gerror" id="udmGateError"></div>
       <div class="gnote">Data source: Tracker_Report_UDM_Project_V1.xlsx</div>
@@ -2128,8 +2269,8 @@ function runUdmDashboard(initialData){
       return;
     }
     var totalW = chartWidth(container, 520);
-    var totalH = 250;
     var rOuter = Math.min(100, Math.max(60, Math.round((totalW - 190)/2.4))), rInner = Math.round(rOuter*0.64);
+    var totalH = Math.max(150, Math.min(250, rOuter*2 + 40));
     var cx = rOuter + 16, cy = Math.round(totalH/2);
     var legendX = cx + rOuter + (totalW < 420 ? 22 : 36);
 
@@ -2187,6 +2328,8 @@ function runUdmDashboard(initialData){
     }
     var totalW = chartWidth(container, 520), totalH = Math.round(Math.min(240, Math.max(200, 0.46 * totalW)));
     var leftPad = 56, bottomPad = 28, topPad = 12, rightPad = 6;
+    var fitW = totalW;
+    if(window.innerWidth <= 860 && fitW < 640 && (totalW - leftPad - rightPad) / items.length < 40){ totalW = Math.round(items.length * 40 + leftPad + rightPad); }
     var plotW = totalW - leftPad - rightPad;
     var plotH = totalH - topPad - bottomPad;
     /* the chart's own toggle picks monthly or running total */
@@ -2214,9 +2357,9 @@ function runUdmDashboard(initialData){
 
     var n = items.length;
     var slot = plotW/n;
-    var barW = Math.min(26, slot*0.62);
+    var barW = Math.min(20, slot*0.5);
     function compact(v){ return v>=1000 ? (v/1000).toFixed(v>=10000?0:1).replace(/\.0$/,'')+'k' : fmtInt(v); }
-    var barsHtml='', lineHtml='', labelsHtml='', pts=[], placed=[];
+    var barsHtml='', lineHtml='', labelsHtml='', pts=[], placed=[], axX=[], axL=[];
     var hasSelection = false;
     if(opts.isSelected){
       for(var si=0; si<items.length; si++){ if(opts.isSelected(items[si])){ hasSelection = true; break; } }
@@ -2240,7 +2383,8 @@ function runUdmDashboard(initialData){
         var lbl = valueLabelFn(d.val), fs = upright ? 10 : (slot<34?10.5:12);
         var lw = lbl.length * fs * 0.56 + 3, lh = fs + 2;
         var base = barY - (cumulative ? 9 : 6);
-        var x0 = cx - lw/2, x1 = cx + lw/2, moved = true;
+        var tx = Math.max(leftPad + lw/2, Math.min(totalW - lw/2 - 2, cx));
+        var x0 = tx - lw/2, x1 = tx + lw/2, moved = true;
         while(moved){
           moved = false;
           for(var b=0; b<placed.length; b++){
@@ -2249,13 +2393,11 @@ function runUdmDashboard(initialData){
           }
         }
         placed.push({x0:x0, x1:x1, base:base, top:base - lh});
-        labelsHtml += '<text x="'+cx.toFixed(1)+'" y="'+base.toFixed(1)+'" font-size="'+fs+'" font-weight="600" fill="var(--text-dim)" text-anchor="middle" stroke="var(--panel-bg)" stroke-width="3" stroke-linejoin="round" paint-order="stroke" style="pointer-events:none;">'+escapeHtml(lbl)+'</text>';
+        labelsHtml += '<text x="'+tx.toFixed(1)+'" y="'+base.toFixed(1)+'" font-size="'+fs+'" font-weight="600" fill="var(--text-dim)" text-anchor="middle" stroke="var(--panel-bg)" stroke-width="3" stroke-linejoin="round" paint-order="stroke" style="pointer-events:none;">'+escapeHtml(lbl)+'</text>';
       }
-      var showLabel = (slot >= 30) || (i % Math.ceil(30/slot) === 0) || i === n-1;
-      if(showLabel){
-        labelsHtml += '<text x="'+cx.toFixed(1)+'" y="'+(topPad+plotH+16)+'" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">'+escapeHtml(String(d.label).replace(/^(\w{3})\w*/, '$1'))+'</text>';
-      }
+      axX.push(cx); axL.push(String(d.label).replace(/^(\w{3})\w*/, '$1'));
     });
+    labelsHtml += axisLabels(axX, axL, topPad+plotH+16, 10.5, leftPad, totalW - rightPad);
     /* monthly: bars carry the values, no line on top of them.
        cumulative: the running total as a line over faint bars */
     if(cumulative){
@@ -2265,12 +2407,13 @@ function runUdmDashboard(initialData){
       pts.forEach(function(p){ lineHtml += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="var(--panel-bg)" stroke="var(--accent)" stroke-width="1.8" style="pointer-events:none;"/>'; });
       barsHtml = barsHtml.replace(/opacity="0\.9"/g, 'opacity="0.22"');
     } else {
-      lineHtml = '<polyline points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')+'" fill="none" stroke="var(--text-light)" stroke-width="1.5" stroke-linejoin="round" opacity=".85" style="pointer-events:none;"/>';
-      pts.forEach(function(p){ lineHtml += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.4" fill="var(--text-light)" style="pointer-events:none;"/>'; });
+      lineHtml = '<polyline points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')+'" fill="none" stroke="var(--text-light)" stroke-width="1.1" stroke-linejoin="round" opacity=".7" style="pointer-events:none;"/>';
+      pts.forEach(function(p){ lineHtml += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2" fill="var(--text-light)" opacity=".85" style="pointer-events:none;"/>'; });
     }
 
-    container.innerHTML = uniqGrad('<svg viewBox="0 0 '+totalW+' '+totalH+'" width="100%" height="'+totalH+'" xmlns="http://www.w3.org/2000/svg">' + '<defs>'+'<linearGradient id="gBar" x1="0" y1="0" x2="1" y2="0">'+'<stop offset="0%" stop-color="#5D5BEA"/><stop offset="100%" stop-color="#57A5F5"/>'+'</linearGradient>'+'<linearGradient id="gCol" x1="0" y1="0" x2="0" y2="1">'+'<stop offset="0%" stop-color="#6E86F7"/><stop offset="100%" stop-color="#3E4BC4"/>'+'</linearGradient>'+'<linearGradient id="gCol2" x1="0" y1="0" x2="0" y2="1">'+'<stop offset="0%" stop-color="#9E7BF2"/><stop offset="100%" stop-color="#5B3FBF"/>'+'</linearGradient>'+'</defs>'+
+    container.innerHTML = uniqGrad(svgOpen(totalW, totalH, fitW) + '<defs>'+'<linearGradient id="gBar" x1="0" y1="0" x2="1" y2="0">'+'<stop offset="0%" stop-color="#5D5BEA"/><stop offset="100%" stop-color="#57A5F5"/>'+'</linearGradient>'+'<linearGradient id="gCol" x1="0" y1="0" x2="0" y2="1">'+'<stop offset="0%" stop-color="#6E86F7"/><stop offset="100%" stop-color="#3E4BC4"/>'+'</linearGradient>'+'<linearGradient id="gCol2" x1="0" y1="0" x2="0" y2="1">'+'<stop offset="0%" stop-color="#9E7BF2"/><stop offset="100%" stop-color="#5B3FBF"/>'+'</linearGradient>'+'</defs>'+
       gridHtml + barsHtml + lineHtml + labelsHtml + '</svg>');
+    scrollToLatest(container);
 
     if(opts.onClick){
       container.querySelectorAll('.col-item').forEach(function(g){
@@ -2293,6 +2436,8 @@ function runUdmDashboard(initialData){
     if(mlMode === 'table'){ renderDrafterMonthTable(container, series, opts); return; }
     var totalW = chartWidth(container, 520), totalH = Math.round(Math.min(240, Math.max(200, 0.46 * totalW)));
     var leftPad = 50, bottomPad = 26, topPad = 22, rightPad = 12;
+    var fitW = totalW;
+    if(window.innerWidth <= 860 && fitW < 640 && (totalW - leftPad - rightPad) / Math.max(1, months.length - 1) < 30){ totalW = Math.round((months.length - 1) * 30 + leftPad + rightPad); }
     var plotW = totalW - leftPad - rightPad;
     var plotH = totalH - topPad - bottomPad;
 
@@ -2312,13 +2457,9 @@ function runUdmDashboard(initialData){
     var n = months.length;
     var slot = n>1 ? plotW/(n-1) : plotW;
     var xAxisHtml = '';
-    months.forEach(function(m,i){
-      var x = leftPad + slot*i;
-      var showLabel = (slot >= 44) || (i % Math.ceil(44/slot) === 0) || i===n-1;
-      if(showLabel){
-        xAxisHtml += '<text x="'+x.toFixed(1)+'" y="'+(topPad+plotH+16)+'" font-size="11" fill="var(--text-muted)" text-anchor="middle">'+escapeHtml(String(m.label).replace(/^(\w{3})\w*/, '$1'))+'</text>';
-      }
-    });
+    xAxisHtml = axisLabels(months.map(function(m,i){ return leftPad + slot*i; }),
+      months.map(function(m){ return String(m.label).replace(/^(\w{3})\w*/, '$1'); }),
+      topPad+plotH+16, 10.5, leftPad - 10, totalW - 2);
 
     var hasSelection = false;
     if(opts.isSelected){
@@ -2354,8 +2495,9 @@ function runUdmDashboard(initialData){
       });
     });
 
-    container.innerHTML = uniqGrad('<svg viewBox="0 0 '+totalW+' '+totalH+'" width="100%" height="'+totalH+'" xmlns="http://www.w3.org/2000/svg">' + '<defs>'+'<linearGradient id="gBar" x1="0" y1="0" x2="1" y2="0">'+'<stop offset="0%" stop-color="#5D5BEA"/><stop offset="100%" stop-color="#57A5F5"/>'+'</linearGradient>'+'<linearGradient id="gCol" x1="0" y1="0" x2="0" y2="1">'+'<stop offset="0%" stop-color="#6E86F7"/><stop offset="100%" stop-color="#3E4BC4"/>'+'</linearGradient>'+'<linearGradient id="gCol2" x1="0" y1="0" x2="0" y2="1">'+'<stop offset="0%" stop-color="#9E7BF2"/><stop offset="100%" stop-color="#5B3FBF"/>'+'</linearGradient>'+'</defs>'+
+    container.innerHTML = uniqGrad(svgOpen(totalW, totalH, fitW) + '<defs>'+'<linearGradient id="gBar" x1="0" y1="0" x2="1" y2="0">'+'<stop offset="0%" stop-color="#5D5BEA"/><stop offset="100%" stop-color="#57A5F5"/>'+'</linearGradient>'+'<linearGradient id="gCol" x1="0" y1="0" x2="0" y2="1">'+'<stop offset="0%" stop-color="#6E86F7"/><stop offset="100%" stop-color="#3E4BC4"/>'+'</linearGradient>'+'<linearGradient id="gCol2" x1="0" y1="0" x2="0" y2="1">'+'<stop offset="0%" stop-color="#9E7BF2"/><stop offset="100%" stop-color="#5B3FBF"/>'+'</linearGradient>'+'</defs>'+
       gridHtml + linesHtml + placePeaks() + xAxisHtml + '</svg>');
+    scrollToLatest(container);
 
     /* biggest peak first; a label that would run off the edge slides in, one that
        would sit on another label steps up above it */
@@ -2422,6 +2564,39 @@ function runUdmDashboard(initialData){
       '<p class="mt-note">By date completed, so sites still in progress are not in these months. Distance by Drafter above counts them, which is why its totals can be higher.</p>';
     var wrap = container.querySelector('.mt-wrap');
     wrap.addEventListener('click', function(e){ e.stopPropagation(); });
+  }
+
+  /* x-axis month labels: keep a label only when it clears the previous one;
+     the last month is kept by dropping the label before it if they would touch */
+  function axisLabels(xs, labels, y, fs, minX, maxX){
+    /* place by priority: first and last month, then each "Jan yyyy", then the rest
+       wherever they fit without touching a label already placed */
+    var W = function(t){ return t.length * fs * 0.56 + 8; }, n = xs.length;
+    var spans = xs.map(function(x, i){
+      var h = W(labels[i]) / 2, c = Math.max(minX + h - 4, Math.min(maxX - h + 4, x));
+      return {i:i, c:c, a:c - h, b:c + h};
+    });
+    var order = [0, n-1].concat(spans.filter(function(s){ return /\d{4}/.test(labels[s.i]) && s.i && s.i !== n-1; }).map(function(s){ return s.i; }));
+    for(var k = 1; k < n-1; k++) if(order.indexOf(k) < 0) order.push(k);
+    var placed = [];
+    order.forEach(function(i){
+      if(i < 0 || i >= n) return;
+      var s = spans[i];
+      if(placed.some(function(p){ return s.a < p.b && s.b > p.a; })) return;
+      placed.push(s);
+    });
+    return placed.map(function(s){
+      return '<text x="'+s.c.toFixed(1)+'" y="'+y+'" font-size="'+fs+'" fill="var(--text-muted)" text-anchor="middle">'+escapeHtml(labels[s.i])+'</text>';
+    }).join('');
+  }
+  /* a chart wider than its panel scrolls sideways on small screens */
+  function scrollToLatest(container){
+    var sv = container && container.querySelector(':scope > .svg-scroll');
+    if(sv) requestAnimationFrame(function(){ container.scrollLeft = container.scrollWidth; });
+  }
+  function svgOpen(totalW, totalH, fitW){
+    var wide = fitW && totalW > fitW;
+    return '<svg viewBox="0 0 '+totalW+' '+totalH+'" width="'+(wide ? totalW : '100%')+'" height="'+totalH+'"'+(wide ? ' class="svg-scroll" style="width:'+totalW+'px;max-width:none"' : '')+' xmlns="http://www.w3.org/2000/svg">';
   }
 
   /* round axis steps (1, 2, 2.5, 5 × 10ⁿ) so gridlines read 10,000 / 20,000 rather than 12,918 */
@@ -2834,8 +3009,9 @@ function runUdmDashboard(initialData){
     function draw(){
       var filtered = computeFilteredSorted();
       if(countLabel) countLabel.textContent = fmtInt(filtered.length)+' projects';
-      var MAX_ROWS = 250;
-      var shown = filtered.slice(0, MAX_ROWS);
+      /* show every record: the tracker is a few hundred rows, well within what a table draws instantly */
+      var MAX_ROWS = Infinity;
+      var shown = filtered.slice();
       curShown = shown;
       var totalCols = opts.columns.length + 1;
       if(shown.length===0){
@@ -3315,7 +3491,7 @@ function runUdmDashboard(initialData){
         var s = r[7] || 'Unknown';
         byStatus[s] = (byStatus[s]||0) + r[4];
       });
-      var statusColors = {'Complete':'var(--chart)','In Progress':'var(--accent)','Assigned Awaiting site':'var(--chart-soft)'};
+      var statusColors = {'Complete':'var(--chart)','In Progress':'var(--prog, var(--accent))','Assigned Awaiting site':'var(--chart-soft)'};
       var statusArr = Object.keys(byStatus).map(function(s){return {label:s, val:byStatus[s]};})
         .filter(function(d){return d.val>0;}).sort(function(a,b){return b.val-a.val;});
       renderDonutSVG(document.getElementById('ov-chartStatusUDM'), statusArr, function(d){return statusColors[d.label]||'var(--blue)';}, function(v){return fmtDist(v);});
@@ -3615,6 +3791,20 @@ function runUdmDashboard(initialData){
 
   var STORAGE_KEY_DATA = 'udm_data_override_v3';
   var STORAGE_KEY_READY = 'udm_data_ready_v3';
+  /* the last uploaded tracker, kept on this device until it is replaced or removed */
+  var SAVED_KEY = 'udm_saved_upload_v1';
+  function savedGet(){
+    try{ var v = JSON.parse(localStorage.getItem(SAVED_KEY) || 'null'); return v && v.data && v.data.length ? v : null; }catch(e){ return null; }
+  }
+  function savedPut(data, name){
+    try{ localStorage.setItem(SAVED_KEY, JSON.stringify({data:data, name:name || 'Tracker', savedAt:new Date().toISOString()})); return true; }catch(e){ return false; }
+  }
+  function savedDrop(){ try{ localStorage.removeItem(SAVED_KEY); }catch(e){} }
+  function savedWhen(iso){
+    var d = new Date(iso); if(isNaN(d)) return '';
+    function p(n){ return n<10 ? '0'+n : ''+n; }
+    return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2)+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
 
   var gateOverlay = document.getElementById('udmGateOverlay');
   var dashboardRoot = document.getElementById('udmDashboardRoot');
@@ -3629,7 +3819,12 @@ function runUdmDashboard(initialData){
     return JSON.parse(document.getElementById('raw-data').textContent);
   }
 
+  var dataSourceLabel = 'Data: built-in copy';
+  function setSourceNote(){
+    document.querySelectorAll('.data-source-note').forEach(function(n){ n.textContent = dataSourceLabel; });
+  }
   function showDashboard(data){
+    setTimeout(setSourceNote, 0);
     gateOverlay.style.display = 'none';
     dashboardRoot.style.display = '';
     runUdmDashboard(data);
@@ -3937,6 +4132,8 @@ function runUdmDashboard(initialData){
         try{
           sessionStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(result.data));
           sessionStorage.setItem(STORAGE_KEY_READY, '1');
+          savedPut(result.data, file.name);
+          dataSourceLabel = 'Data: ' + file.name + ', loaded ' + savedWhen(new Date().toISOString());
         }catch(quotaErr){
           gateError.textContent = 'This tracker is too large for the browser to hold in one session. Use a filtered copy, or continue with the existing data.';
           gateError.style.display = 'block';
@@ -3987,6 +4184,7 @@ function runUdmDashboard(initialData){
   }
   if(useExistingBtn){
     useExistingBtn.addEventListener('click', function(){
+      dataSourceLabel = 'Data: built-in copy';
       sessionStorage.removeItem(STORAGE_KEY_DATA);
       sessionStorage.setItem(STORAGE_KEY_READY, '1');
       showDashboard(bakedInData());
@@ -4043,28 +4241,28 @@ function runUdmDashboard(initialData){
     var dz = document.getElementById('udmDropZone');
     if(dz){
       var bg = dz.querySelector('.big'), sm = dz.querySelector('.small');
-      if(bg) bg.textContent = 'Open a one-off file';
-      if(sm) sm.textContent = 'drop or click · the link above stays';
     }
     linkedBox.hidden = false;
     if(linkRow) linkRow.classList.add('has-link');
     if(linkPick) linkPick.textContent = 'Link a different file';
+    if(linkClearBtn) linkClearBtn.hidden = false;
+    updateContinue();
     for(var i = 0; i < refreshBtns.length; i++) refreshBtns[i].hidden = false;
   }
   function hideLinked(){
     if(!linkedBox) return;
     linkedBox.hidden = true;
     if(linkRow) linkRow.classList.remove('has-link');
-    if(linkPick) linkPick.textContent = 'Link a file & remember it';
+    if(linkPick) linkPick.textContent = 'Link a file and remember it';
+    if(linkClearBtn) linkClearBtn.hidden = true;
     var gr2 = document.querySelector('#udmGateOverlay .gright');
     if(gr2) gr2.classList.remove('has-link');
     var dz2 = document.getElementById('udmDropZone');
     if(dz2){
       var bg2 = dz2.querySelector('.big'), sm2 = dz2.querySelector('.small');
-      if(bg2) bg2.textContent = 'Drop your Excel file here';
-      if(sm2) sm2.textContent = 'or click to browse · .xlsx';
     }
     for(var i = 0; i < refreshBtns.length; i++) refreshBtns[i].hidden = true;
+    updateContinue();
   }
   /* Chrome keeps the grant for the session (or for good, if the page is
      installed as an app). Only prompt when it is genuinely not granted. */
@@ -4079,7 +4277,12 @@ function runUdmDashboard(initialData){
     return handle.getFile().then(function(file){ handleFile(file, opts); });
   }
 
-  if(!FSA_OK && linkRow){ linkRow.hidden = true; }
+  if(!FSA_OK){
+    /* phones and some browsers cannot keep a link to a file: offer upload only */
+    if(linkPick) linkPick.hidden = true;
+    var lnote = document.getElementById('udmLinkNote');
+    if(lnote) lnote.textContent = 'An uploaded file is kept on this device until you upload another, so you only need to upload again when the tracker changes.';
+  }
 
   window.__udmLinkHandle = function(h){
     return idbPut('handle', h).catch(function(){}).then(function(){
@@ -4175,6 +4378,73 @@ function runUdmDashboard(initialData){
     }).catch(function(){ return false; });
   }
 
+  // ---- Saved upload: gate chip and sidebar note ----
+  var savedBox = document.getElementById('udmSaved');
+  function showSavedChip(){
+    var sv = savedGet();
+    var fg = document.getElementById('udmSavedForget');
+    if(fg) fg.hidden = !sv;
+    updateContinue();
+    if(!savedBox || !sv) return;
+    document.getElementById('udmSavedName').textContent = sv.name;
+    document.getElementById('udmSavedMeta').textContent = sv.data.length + ' projects \u00b7 uploaded ' + savedWhen(sv.savedAt);
+  }
+  function openSaved(sv){
+    dataSourceLabel = 'Data: ' + sv.name + ', uploaded ' + savedWhen(sv.savedAt);
+    try{
+      sessionStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(sv.data));
+      sessionStorage.setItem(STORAGE_KEY_READY, '1');
+    }catch(e){}
+    showDashboard(sv.data);
+  }
+  if(savedBox){
+    document.getElementById('udmSavedOpen').addEventListener('click', function(){ var sv = savedGet(); if(sv) openSaved(sv); });
+    document.getElementById('udmSavedForget').addEventListener('click', function(){ savedDrop(); showSavedChip(); });
+    showSavedChip();
+  }
+  /* one primary action: the linked file if there is one, else the saved upload, else the built-in copy */
+  function updateContinue(){
+    var lbl = document.getElementById('udmContLbl'), nm = document.getElementById('udmContName'),
+        mt = document.getElementById('udmContMeta');
+    if(!nm) return;
+    var linked = linkedBox && !linkedBox.hidden && linkedName && linkedName.textContent;
+    var sv = savedGet();
+    if(linked){
+      lbl.textContent = 'Linked file';
+      nm.textContent = linkedName.textContent;
+      mt.textContent = 'Opens the latest saved version' + (sv ? ' \u00b7 last loaded ' + savedWhen(sv.savedAt) : '');
+    }else if(sv){
+      lbl.textContent = 'Saved on this device';
+      nm.textContent = sv.name;
+      mt.textContent = sv.data.length + ' projects \u00b7 uploaded ' + savedWhen(sv.savedAt);
+    }else{
+      lbl.textContent = 'Built-in copy';
+      nm.textContent = 'Tracker data bundled with this page';
+      var n = 0; try{ n = bakedInData().length; }catch(e){}
+      mt.textContent = n + ' projects \u00b7 may be out of date';
+    }
+    var useB = document.getElementById('udmGateUseExisting');
+    if(useB) useB.hidden = !(linked || sv);
+  }
+  document.getElementById('udmContGo').addEventListener('click', function(){
+    var linked = linkedBox && !linkedBox.hidden;
+    if(linked){ document.getElementById('udmLinkGo').click(); return; }
+    var sv = savedGet();
+    if(sv){ openSaved(sv); return; }
+    document.getElementById('udmGateUseExisting').click();
+  });
+  updateContinue();
+
+  /* sidebar: which data is on screen */
+  (function(){
+    var sv = savedGet();
+    document.querySelectorAll('.prepared-by').forEach(function(pb){
+      var n = document.createElement('div'); n.className = 'data-source-note';
+      n.textContent = dataSourceLabel;
+      pb.parentNode.insertBefore(n, pb);
+    });
+  })();
+
   // ---- Resolve on page load ----
   var wasRefreshing = false;
   try{ wasRefreshing = sessionStorage.getItem('udm_refreshing') === '1'; }catch(e){}
@@ -4187,6 +4457,7 @@ function runUdmDashboard(initialData){
   if(ready){
     var override = sessionStorage.getItem(STORAGE_KEY_DATA);
     var data = override ? JSON.parse(override) : bakedInData();
+    if(override){ var svN = savedGet(); dataSourceLabel = svN ? ('Data: ' + svN.name + ', uploaded ' + savedWhen(svN.savedAt)) : 'Data: uploaded file'; }
     showDashboard(data);
     if(wasRefreshing){
       udmProg(100, 'Up to date \u00b7 ' + data.length + ' records');
@@ -4208,7 +4479,11 @@ function runUdmDashboard(initialData){
       /* the user asked for the gate, so only show which file is linked */
       if(FSA_OK) idbGet('handle').then(function(h){ if(h) showLinked(h.name); }).catch(function(){});
     }else{
-      initLinked().then(function(loaded){ if(!loaded) showGate(); });
+      initLinked().then(function(loaded){
+        if(loaded) return;
+        var sv = savedGet();
+        if(sv) openSaved(sv); else showGate();
+      });
     }
   }
 })();
@@ -4303,6 +4578,9 @@ function runUdmDashboard(initialData){
     var saved = 'light';
     try{ saved = localStorage.getItem(KEY) || 'light'; }catch(e){}
     apply(saved);
+
+    /* dark mode is Onyx and gold */
+    document.documentElement.setAttribute('data-dark', 'onyx');
     document.addEventListener('click', function(e){
       var b = e.target.closest && e.target.closest('.theme-toggle');
       if(!b) return;
@@ -4397,7 +4675,29 @@ function runUdmDashboard(initialData){
       });
     });
   }
-  function init(){ placeLogo(); filterToggle(); zeroWatch(); chartToggles(); mlToggle(); syncRoute('ov-completion'); syncRoute('dr-completion'); }
+  function redrawActive(){
+    var page = document.querySelector('.page-section.active');
+    var sel = document.getElementById(page && page.id === 'page-drafter' ? 'dr-f-district' : 'ov-f-district');
+    if(sel) sel.dispatchEvent(new Event('change'));
+  }
+  var lastW = window.innerWidth, rT = null;
+  window.addEventListener('resize', function(){
+    if(Math.abs(window.innerWidth - lastW) < 8) return;   /* phone address bar showing/hiding */
+    clearTimeout(rT);
+    rT = setTimeout(function(){ lastW = window.innerWidth; redrawActive(); }, 180);
+  });
+  function latestOnShow(){
+    document.addEventListener('click', function(e){
+      if(!(e.target.closest && e.target.closest('.side-btn'))) return;
+      requestAnimationFrame(function(){
+        redrawActive();
+        document.querySelectorAll('.page-section.active .chart-wrap').forEach(function(w){
+          if(w.querySelector(':scope > .svg-scroll')) w.scrollLeft = w.scrollWidth;
+        });
+      });
+    });
+  }
+  function init(){ placeLogo(); filterToggle(); zeroWatch(); chartToggles(); mlToggle(); latestOnShow(); syncRoute('ov-completion'); syncRoute('dr-completion'); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
