@@ -4405,6 +4405,16 @@ function runUdmDashboard(initialData){
       dList(r).forEach(function(d){ if(!lastDone[d] || r[9] > lastDone[d].date) lastDone[d] = {date:r[9], site:r[10]}; });
     });
 
+    /* last As Built finished per drafter (by its Draft For Review date) */
+    var lastAsb = {};
+    ASBR.forEach(function(r){
+      if(String(r[9] || '').trim().toUpperCase() !== 'ASB COMPLETED') return;
+      var when = r[8] || r[7]; if(!when) return;
+      String(r[5] || '').split('/').map(tidy).filter(Boolean).forEach(function(d){
+        if(!lastAsb[d] || when > lastAsb[d].date) lastAsb[d] = {date:when, site:r[1]};
+      });
+    });
+
     var typeSel = 'all', drSel = new Set();
     var typeBox = document.getElementById('cw-typeChips'), drBox = document.getElementById('cw-drafterChips');
     NAMES.forEach(function(d){
@@ -4519,10 +4529,14 @@ function runUdmDashboard(initialData){
       }).join('') : '<div class="empty-note">No active jobs for the current filters.</div>';
 
       document.getElementById('cw-free').innerHTML = freeCards.map(function(c){
-        var ld = lastDone[c.name];
+        var isAsb = typeSel === 'ASB';
+        var ld = isAsb ? lastAsb[c.name] : lastDone[c.name];
+        var head = typeSel === 'ASB' ? ' has no As Built job' : (typeSel === 'DWG' ? ' has no drawing job' : ' is available for new work');
+        var last = ld ? (isAsb ? 'Last As Built done: ' : 'Last drawing done: ') + escapeHtml(ld.site) + ' · ' + fmtShort(ld.date)
+                      : (isAsb ? 'No As Built completed yet' : '');
         return '<div class="cw-freebar"><span class="cw-av" style="background:'+colOf(c.name)+'">'+initials(c.name)+'</span>' +
-          '<span><span class="cw-ft">'+escapeHtml(c.name)+' is available for new work</span>' +
-          (ld ? '<span class="cw-m">Last drawing done: '+escapeHtml(ld.site)+' · '+fmtShort(ld.date)+'</span>' : '') + '</span></div>';
+          '<span><span class="cw-ft">'+escapeHtml(c.name)+head+'</span>' +
+          (last ? '<span class="cw-m">'+last+'</span>' : '') + '</span></div>';
       }).join('');
     }
 
