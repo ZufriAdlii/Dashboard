@@ -110,7 +110,7 @@ button,input,select{font-family:inherit;font-size:inherit}
   background:var(--card);font-size:12px;color:var(--mute);max-width:300px}
 .fpill b{font-family:var(--num);font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fpill i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
-@media (max-width:980px){.top{grid-template-columns:1fr;justify-items:start}.title{text-align:left}.tools{justify-self:start;justify-content:flex-start}}
+@media (max-width:980px){.pickers{justify-self:start}.top{grid-template-columns:1fr;justify-items:start}.title{text-align:left}.tools{justify-self:start;justify-content:flex-start}}
 
 /* ── bulatan telco ── */
 .ring{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--rule-2);display:flex;align-items:center;
@@ -158,6 +158,20 @@ button,input,select{font-family:inherit;font-size:inherit}
 .tc.sel .n{color:var(--accent-ink)}
 .tc.dim{opacity:.35}
 .tc.zero .n{color:var(--faint);font-weight:400}
+
+/* ── pemilih telco + vendor ── */
+.pickers{justify-self:start;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vf{padding-right:12px}
+.vring{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
+  background:var(--card-2);border:1px solid var(--rule-2);color:var(--mute)}
+.vring svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vf.on .vring{border:2px solid var(--accent);color:var(--accent-ink);box-shadow:0 0 0 3px var(--accent-soft)}
+.vf.on .tf-name{color:var(--accent-ink)}
+#vpop{position:fixed;z-index:210;width:260px;max-width:calc(100vw - 20px);background:var(--card);border:1px solid var(--rule-2);
+  border-radius:14px;box-shadow:var(--shadow);padding:8px;display:none}
+#vpop.on{display:block}
+#vpop .tp-h{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:6px 8px 8px;font-weight:700}
+#vpop .vp-list{max-height:320px;overflow:auto;border-top:1px solid var(--rule);margin-top:4px;padding-top:4px}
 
 /* ── jalur telco di bawah kad ── */
 .tstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px;padding:14px 16px;
@@ -278,6 +292,37 @@ td.num,td.dt,td.mono{font-family:var(--num);font-size:12.5px}
 td.rno{color:var(--faint)}
 td.proj{font-weight:600;color:var(--ink);max-width:320px;overflow:hidden;text-overflow:ellipsis}
 td.auth{max-width:230px;overflow:hidden;text-overflow:ellipsis}
+td.rmk{white-space:normal;min-width:240px;max-width:340px;color:var(--body-c);line-height:1.45}
+td.rmk .rc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+tbody tr[data-no]{cursor:pointer}
+td.rno{position:relative;padding-left:24px}
+td.rno::before{content:"";position:absolute;left:10px;top:50%;width:6px;height:6px;margin-top:-4px;border-right:1.6px solid var(--faint);
+  border-bottom:1.6px solid var(--faint);transform:rotate(-45deg);transition:transform .15s}
+tr.open td.rno::before{transform:rotate(45deg);border-color:var(--accent)}
+tr.open td{background:color-mix(in srgb,var(--accent) 9%,var(--card))!important}
+tr.det td{white-space:normal;background:var(--sunk)!important;padding:14px 18px 16px 24px;border-bottom:1px solid var(--rule-2);cursor:default}
+.det-in{display:grid;grid-template-columns:minmax(240px,1.1fr) minmax(0,2fr);gap:14px 28px;position:sticky;left:24px;
+  width:min(1100px,calc(100vw - 150px))}
+@media (max-width:900px){.det-in{grid-template-columns:1fr}}
+.det-in span{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:3px;font-weight:700}
+.det-rm{font-size:13.5px;line-height:1.55;color:var(--ink);white-space:pre-wrap}
+.det-rm em{color:var(--faint)}
+.det-g .tag{font-family:var(--sans);font-size:11.5px;margin-top:1px}
+.det-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px 18px;font-family:var(--num);font-size:12.5px;color:var(--body-c)}
+.col-btn.on{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.col-btn .col-n{font-family:var(--num);font-size:11px;opacity:.8}
+#col-pop{position:fixed;z-index:200;width:260px;max-width:calc(100vw - 20px);background:var(--card);color:var(--ink);
+  border:1px solid var(--rule-2);border-radius:12px;box-shadow:var(--shadow);padding:10px;display:none;font-size:13px}
+#col-pop.on{display:block}
+#col-pop .cp-h{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:2px 6px 4px;font-weight:700}
+#col-pop .cp-lock{font-size:11.5px;color:var(--faint);padding:0 6px 6px;border-bottom:1px solid var(--rule)}
+#col-pop .cp-g{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:10px 6px 3px;font-weight:700}
+#col-pop label{display:flex;align-items:center;gap:9px;padding:4px 6px;border-radius:6px;cursor:pointer;color:var(--body-c)}
+#col-pop label:hover{background:var(--card-2)}
+#col-pop input{accent-color:var(--accent)}
+#col-pop .cp-f{display:flex;justify-content:space-between;border-top:1px solid var(--rule);margin-top:6px;padding-top:8px}
+#col-pop .cp-f button{all:unset;cursor:pointer;font-size:12.5px;color:var(--accent-ink);padding:2px 6px;border-radius:5px}
+#col-pop .cp-f button:last-child{color:var(--mute)}
 .tcell{display:inline-flex;align-items:center;gap:8px}
 .tcell .ring{width:22px;height:22px;padding:2px}
 .tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;color:var(--c);
@@ -399,11 +444,18 @@ td.auth{max-width:230px;overflow:hidden;text-overflow:ellipsis}
 <div id="app" hidden>
 <div class="wrap">
   <header class="top">
+    <div class="pickers">
     <button type="button" class="tf" id="tbtn" aria-haspopup="true" aria-expanded="false">
       <span class="ring" id="tring"></span>
       <span class="tf-txt"><span class="tf-lbl">Telco</span>
         <span class="tf-name"><span id="tname">All telcos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>
     </button>
+    <button type="button" class="tf vf" id="vbtn" aria-haspopup="true" aria-expanded="false">
+      <span class="vring" id="vring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5V9.5l8.5-5 8.5 5v11"/><path d="M9 20.5v-6h6v6"/></svg></span>
+      <span class="tf-txt"><span class="tf-lbl">Vendor</span>
+        <span class="tf-name"><span id="vname">All vendors</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>
+    </button>
+    </div>
     <div class="title"><span class="eyebrow">Utara Infra Sdn Bhd &middot; Kedah</span><h1>CPC <em>Operation</em></h1></div>
     <div class="tools">
       <span class="fpill" title="Tracker file"><i></i><b id="fname"></b><span id="fread"></span></span>
@@ -449,20 +501,23 @@ td.auth{max-width:230px;overflow:hidden;text-overflow:ellipsis}
     <div class="lbar">
       <h2>Site list</h2>
       <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="q" placeholder="Search project, reference, vendor or authority" aria-label="Search sites"></label>
+        <input type="search" id="q" placeholder="Search project, reference, vendor, authority or remark" aria-label="Search sites"></label>
       <span class="grow"></span>
+      <button type="button" class="btn col-btn" id="colbtn" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15M14.5 4.5v15"/></svg>Columns <span class="col-n" id="coln"></span></button>
       <button type="button" class="btn" id="csv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CSV</button>
     </div>
     <div class="tw">
       <table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table>
       <div class="lempty" id="lempty" hidden>No sites match these filters.</div>
     </div>
-    <div class="lfoot"><span id="lcount"></span><span>Click a column name to sort, or its funnel to filter</span></div>
+    <div class="lfoot"><span id="lcount"></span><span>Click a row for the full remark and dates · click a column name to sort, or its funnel to filter</span></div>
   </section>
 </div>
 </div>
 
 <div id="tpop" role="dialog" aria-label="Choose telco"></div>
+<div id="vpop" role="dialog" aria-label="Choose vendor"></div>
+<div id="col-pop" role="dialog" aria-label="Show columns"></div>
 <div id="xf-pop" role="dialog" aria-label="Column filter"></div>
 <div class="upd" id="upd" role="status" aria-live="polite">
   <span class="upd-dot" aria-hidden="true"></span>
@@ -830,6 +885,11 @@ function toRecords(sheets){
   const hdr = (sh.rows[h] || []).map(norm), squash = x => x.replace(/[^a-z]/g,'');
   const ucp = hdr.findIndex(x => squash(x).includes('updatecpc'));
   const wpa = hdr.findIndex(x => squash(x).includes('wpactive'));
+  const rcp = hdr.findIndex(x => /^remarks?cpc|^cpcremarks?/.test(squash(x)));   /* lajur Remark CPC */
+  /* tarikh CPC: Arahan Mula Kerja CPC, Tarikh Permohonan CPC ke PBM, Kelulusan CPC */
+  const cws  = hdr.findIndex(x => squash(x).includes('arahanmulakerjacpc'));
+  const cpbm = hdr.findIndex(x => { const q = squash(x); return q.includes('permohonancpc') || q.includes('cpckepbm'); });
+  const capp = hdr.findIndex(x => { const q = squash(x); return q.includes('kelulusancpc') || q === 'cpcapproved'; });
   const cpCol = ucp >= 0 ? ucp : I.cp;
   const rows = [];
   for(let i = h + 1; i < sh.rows.length; i++){
@@ -843,8 +903,9 @@ function toRecords(sheets){
     const r = {
       v: (txtAt(c, I.v, 'UNASSIGNED') || 'UNASSIGNED').toUpperCase(),
       ref: ref || '—', np: np || '(no project name)', t, tk: telcoKey(t), pbm, d, dk: place ? place.n : d,
-      jc, js, ilRaw: txtAt(c, I.il), wpRaw: txtAt(c, wpa >= 0 ? wpa : I.wp), cpRaw: txtAt(c, cpCol),
-      st: dateAt(c, I.st), kwp: dateAt(c, I.kwp), kil: dateAt(c, I.kil)
+      jc, js, rcp: txtAt(c, rcp), ilRaw: txtAt(c, I.il), wpRaw: txtAt(c, wpa >= 0 ? wpa : I.wp), cpRaw: txtAt(c, cpCol),
+      st: dateAt(c, I.st), kwp: dateAt(c, I.kwp), kil: dateAt(c, I.kil),
+      cws: dateAt(c, cws), cpbm: dateAt(c, cpbm), capp: dateAt(c, capp)
     };
     r.cpc = cpcCat(r.cpRaw);
     r.ak = authCat(pbm);
@@ -858,7 +919,7 @@ function toRecords(sheets){
 
 /* ═════════ keadaan & penapis ═════════ */
 let DATA = null, TELS = [], LIST = [];
-const F = {t:null, d:null, cpc:null, wp:null, a:null, q:''};
+const F = {t:null, v:null, d:null, cpc:null, wp:null, a:null, q:''};
 try{ F.t = localStorage.getItem('cpc-telco') || null; }catch(e){}
 function pass(r, skip){
   if(!skip.includes('t')   && F.t   && r.tk  !== F.t)   return false;
@@ -866,6 +927,7 @@ function pass(r, skip){
   if(!skip.includes('cpc') && F.cpc && !cpcIn(r.cpc, F.cpc)) return false;
   if(!skip.includes('wp')  && F.wp  && r.wpc !== F.wp)  return false;
   if(!skip.includes('a')   && F.a   && r.ak  !== F.a)   return false;
+  if(!skip.includes('v')   && F.v   && r.v   !== F.v)   return false;
   return true;
 }
 const sel = (...skip) => DATA.rows.filter(r => pass(r, skip));
@@ -874,6 +936,30 @@ function setF(k, v){
   if(k === 't'){ try{ F.t ? localStorage.setItem('cpc-telco', F.t) : localStorage.removeItem('cpc-telco'); }catch(e){} }
   renderAll();
 }
+
+/* ═════════ vendor ═════════ */
+function renderVendorBtn(){
+  $('vname').textContent = F.v || 'All vendors';
+  $('vbtn').classList.toggle('on', !!F.v);
+}
+function openVpop(){
+  const pop = $('vpop'), base = sel('v'), cnt = new Map();
+  base.forEach(r => cnt.set(r.v, (cnt.get(r.v) || 0) + 1));
+  const all = [...new Set(DATA.rows.map(r => r.v))].sort((a,b) => (cnt.get(b) || 0) - (cnt.get(a) || 0) || a.localeCompare(b));
+  pop.innerHTML = `<div class="tp-h">Show vendor</div>` +
+    `<button type="button" class="tp-i${F.v ? '' : ' on'}" data-v=""><span class="tp-n">All vendors</span><span class="tp-c">${fmt(base.length)}</span></button>` +
+    `<div class="vp-list">` + all.map(v => `<button type="button" class="tp-i${F.v === v ? ' on' : ''}" data-v="${esc(v)}"><span class="tp-n">${esc(v)}</span><span class="tp-c">${fmt(cnt.get(v) || 0)}</span></button>`).join('') + `</div>`;
+  pop.querySelectorAll('.tp-i').forEach(b => b.onclick = () => { closeVpop(); F.v = null; setF('v', b.dataset.v || null); });
+  const r = $('vbtn').getBoundingClientRect();
+  pop.classList.add('on'); $('vbtn').setAttribute('aria-expanded','true');
+  pop.style.left = Math.max(10, Math.min(r.left, innerWidth - pop.offsetWidth - 10)) + 'px';
+  pop.style.top = (r.bottom + 8) + 'px';
+}
+function closeVpop(){ $('vpop').classList.remove('on'); $('vbtn').setAttribute('aria-expanded','false'); }
+$('vbtn').onclick = e => { e.stopPropagation(); $('vpop').classList.contains('on') ? closeVpop() : openVpop(); };
+document.addEventListener('mousedown', e => { if($('vpop').classList.contains('on') && !$('vpop').contains(e.target) && !e.target.closest('#vbtn')) closeVpop(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('vpop').classList.contains('on')){ closeVpop(); $('vbtn').focus(); } });
+window.addEventListener('scroll', e => { if(!$('vpop').contains(e.target)) closeVpop(); }, true);
 
 /* ═════════ telco (kiri atas) ═════════ */
 function renderTelcoBtn(){
@@ -909,6 +995,7 @@ const XICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18
 function renderFbar(){
   const chips = [];
   if(F.t)   chips.push(['t',   'Telco: ' + tl(F.t)]);
+  if(F.v)   chips.push(['v',   'Vendor: ' + F.v]);
   if(F.d)   chips.push(['d',   'District: ' + F.d]);
   if(F.a)   chips.push(['a',   'Authority: ' + AUTH[F.a]]);
   if(F.cpc) chips.push(['cpc', 'CPC: ' + (CPC_PART[F.cpc] ? 'In progress (' + CPC_PART[F.cpc] + ')' : cpcMeta(F.cpc).l)]);
@@ -918,7 +1005,7 @@ function renderFbar(){
       (chips.length > 1 ? `<button type="button" class="fclear" id="fclear">Clear all</button>` : '')
     : `<span class="fhint">Showing all ${fmt(DATA.rows.length)} applications · click any card, telco, status or district to filter</span>`;
   $('fbar').querySelectorAll('.fchip button').forEach(b => b.onclick = () => setF(b.dataset.k, F[b.dataset.k]));
-  const fc = $('fclear'); if(fc) fc.onclick = () => { F.t = F.d = F.cpc = F.wp = F.a = null; try{ localStorage.removeItem('cpc-telco'); }catch(e){} renderAll(); };
+  const fc = $('fclear'); if(fc) fc.onclick = () => { F.t = F.v = F.d = F.cpc = F.wp = F.a = null; try{ localStorage.removeItem('cpc-telco'); }catch(e){} renderAll(); };
 }
 
 /* ═════════ 5 kad KPI + bulatan telco ═════════ */
@@ -1042,8 +1129,17 @@ function renderAuth(){
 
 /* ═════════ senarai tapak ═════════ */
 const COLS = [['no','No'], ['ref','Reference'], ['np','Project name'], ['v','Vendor'], ['t','Telco'], ['d','District'],
-  ['pbm','Authority'], ['jc','Proposed (m)'], ['js','Actual (m)'], ['cpc','CPC status'], ['wp','WP status'],
+  ['pbm','Authority'], ['jc','Proposed (m)'], ['js','Actual (m)'], ['cpc','CPC status'], ['rcp','Remark CPC'],
+  ['cws','CPC work start'], ['cpbm','CPC submitted to PBM'], ['capp','CPC approved'], ['wp','WP status'],
   ['st','Work start (IL)'], ['kwp','WP approved']];
+/* lajur boleh sorok/tunjuk (butang Columns); No, Reference, Project name sentiasa ada */
+const COL_LOCK = ['no','ref','np'];
+const COL_DEFAULT_HIDDEN = ['st','kwp'];
+let COL_HIDDEN;
+try{ const sv = localStorage.getItem('cpc-cols-hidden'); COL_HIDDEN = new Set(sv ? JSON.parse(sv) : COL_DEFAULT_HIDDEN); }
+catch(e){ COL_HIDDEN = new Set(COL_DEFAULT_HIDDEN); }
+const visCols = () => COLS.filter(([k]) => COL_LOCK.includes(k) || !COL_HIDDEN.has(k));
+const OPEN = new Set();          /* baris yang sedang dibuka butirannya */
 function cell(r, k){
   switch(k){
     case 'no':  return `<td class="num rno">${r.no}</td>`;
@@ -1056,17 +1152,41 @@ function cell(r, k){
     case 'jc': case 'js': return `<td class="num">${r[k] ? fmt(r[k]) : ''}</td>`;
     case 'cpc': { const m = cpcMeta(r.cpc); return `<td title="${esc(r.cpRaw || 'blank')}"><span class="tag" style="--c:${m.c}">${esc(r.cpc === 'other' ? r.cpRaw : cpcTag(r.cpc))}</span></td>`; }
     case 'wp':  { const m = catMeta(WP, r.wpc);  return `<td title="${esc(r.wpRaw || 'blank')}"><span class="tag" style="--c:${m.c}">${esc(r.wpc === 'other' ? r.wpRaw : m.l)}</span></td>`; }
-    case 'st': case 'kwp': return `<td class="dt">${dstr(r[k])}</td>`;
+    case 'rcp': return `<td class="rmk"><span class="rc">${esc(r.rcp)}</span></td>`;
+    case 'st': case 'kwp': case 'cws': case 'cpbm': case 'capp': return `<td class="dt">${dstr(r[k])}</td>`;
   }
   return '<td></td>';
 }
 function renderList(){
   const q = F.q.trim().toLowerCase();
-  LIST = sel().filter(r => !q || (r.np + ' ' + r.ref + ' ' + r.pbm + ' ' + r.v + ' ' + r.t + ' ' + r.dk).toLowerCase().includes(q))
+  LIST = sel().filter(r => !q || (r.np + ' ' + r.ref + ' ' + r.pbm + ' ' + r.v + ' ' + r.t + ' ' + r.dk + ' ' + r.rcp).toLowerCase().includes(q))
               .sort((a,b) => a.no - b.no);
-  $('thead').innerHTML = COLS.map(([k,l]) => `<th data-k="${k}">${l}</th>`).join('');
-  $('tbody').innerHTML = LIST.map(r => `<tr data-no="${r.no}">${COLS.map(([k]) => cell(r, k)).join('')}</tr>`).join('');
+  const VC = visCols();
+  $('thead').innerHTML = VC.map(([k,l]) => `<th data-k="${k}">${l}</th>`).join('');
+  $('tbody').innerHTML = LIST.map(r => `<tr data-no="${r.no}" class="${OPEN.has(r.no) ? 'open' : ''}">${VC.map(([k]) => cell(r, k)).join('')}</tr>`).join('');
+  [...$('tbody').rows].forEach(tr => { if(OPEN.has(+tr.dataset.no)) addDetail(tr); });
   xfTable('cpc-list', $('thead'), $('tbody'), listFoot);
+  $('tbody').querySelectorAll('tr[data-no]').forEach(tr => tr.addEventListener('click', e => {
+    if(e.target.closest('a,button')) return;
+    const no = +tr.dataset.no;
+    if(OPEN.has(no)){ OPEN.delete(no); tr.classList.remove('open'); if(tr._xfTail){ tr._xfTail.remove(); tr._xfTail = null; } }
+    else { OPEN.add(no); tr.classList.add('open'); addDetail(tr); }
+  }));
+  paintColBtn();
+}
+/* baris butiran: remark CPC penuh + semua tarikh */
+function addDetail(tr){
+  const r = DATA.byNo.get(+tr.dataset.no); if(!r) return;
+  const d = document.createElement('tr'); d.className = 'det';
+  const dt = (l, v) => `<div><span>${l}</span>${v ? dstr(v) : '—'}</div>`;
+  d.innerHTML = `<td colspan="${visCols().length}"><div class="det-in">
+    <div class="det-rm"><span>Remark CPC</span>${r.rcp ? esc(r.rcp) : '<em>No remark</em>'}</div>
+    <div class="det-g">${dt('CPC work start', r.cws)}${dt('CPC submitted to PBM', r.cpbm)}${dt('CPC approved', r.capp)}${dt('Work start (IL)', r.st)}${dt('WP approved', r.kwp)}
+      <div><span>Update CPC (as written)</span><b class="tag" style="--c:${cpcMeta(r.cpc).c}">${esc(r.cpRaw || 'Blank')}</b></div>
+      <div><span>WP Active/Not (as written)</span><b class="tag" style="--c:${catMeta(WP, r.wpc).c}">${esc(r.wpRaw || 'Blank')}</b></div></div>
+  </div></td>`;
+  d.hidden = tr.hidden;
+  tr.after(d); tr._xfTail = d;
 }
 function visibleRows(){
   return [...$('tbody').rows].filter(tr => !tr.hidden).map(tr => DATA.byNo.get(+tr.dataset.no)).filter(Boolean);
@@ -1085,17 +1205,51 @@ let qT = null;
 $('q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { F.q = e.target.value; renderList(); }, 140); });
 $('csv').onclick = () => {
   const V = visibleRows();
-  const head = COLS.map(c => c[1]);
+  const VC = visCols(), head = VC.map(c => c[1]);
   const val = (r, k) => k === 't' ? tlRow(r) : k === 'd' ? r.dk
     : k === 'cpc' ? (r.cpc === 'other' ? r.cpRaw : cpcTag(r.cpc)) : k === 'wp' ? (r.wpc === 'other' ? r.wpRaw : catMeta(WP, r.wpc).l)
-    : (k === 'st' || k === 'kwp') ? dstr(r[k]) : r[k];
+    : ['st','kwp','cws','cpbm','capp'].includes(k) ? dstr(r[k]) : r[k];
   const q = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  const csv = '﻿' + [head, ...V.map(r => COLS.map(([k]) => val(r, k)))].map(a => a.map(q).join(',')).join('\r\n');
+  const csv = '﻿' + [head, ...V.map(r => VC.map(([k]) => val(r, k)))].map(a => a.map(q).join(',')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
   a.download = 'cpc-operation-sites.csv'; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
+
+(function(){
+  const pop = $('col-pop');
+  const save = () => {
+    try{ localStorage.setItem('cpc-cols-hidden', JSON.stringify([...COL_HIDDEN])); }catch(e){}
+    if(DATA) renderList();
+  };
+  const GROUPS = [['Site', ['v','t','d','pbm','jc','js']], ['CPC', ['cpc','rcp','cws','cpbm','capp']], ['WP and IL', ['wp','st','kwp']]];
+  const lbl = k => COLS.find(c => c[0] === k)[1];
+  const draw = () => {
+    pop.innerHTML = `<span class="cp-h">Show columns</span><div class="cp-lock">No, Reference and Project name are always shown</div>` +
+      GROUPS.map(([g, ks]) => `<div class="cp-g">${g}</div>` + ks.map(k =>
+        `<label><input type="checkbox" data-k="${k}"${COL_HIDDEN.has(k) ? '' : ' checked'}> ${lbl(k)}</label>`).join('')).join('') +
+      `<div class="cp-f"><button type="button" data-a="all">Show all</button><button type="button" data-a="reset">Reset</button></div>`;
+    pop.querySelectorAll('input').forEach(cb => cb.onchange = () => { cb.checked ? COL_HIDDEN.delete(cb.dataset.k) : COL_HIDDEN.add(cb.dataset.k); save(); });
+    pop.querySelector('[data-a="all"]').onclick = () => { COL_HIDDEN.clear(); save(); draw(); };
+    pop.querySelector('[data-a="reset"]').onclick = () => { COL_HIDDEN = new Set(COL_DEFAULT_HIDDEN); save(); draw(); };
+  };
+  $('colbtn').addEventListener('click', e => {
+    e.stopPropagation();
+    if(pop.classList.contains('on')){ pop.classList.remove('on'); return; }
+    draw(); pop.classList.add('on');
+    const r = $('colbtn').getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    pop.style.left = Math.max(10, Math.min(r.right - w, innerWidth - w - 10)) + 'px';
+    pop.style.top = (r.bottom + 6 + h > innerHeight ? Math.max(10, r.top - h - 6) : r.bottom + 6) + 'px';
+  });
+  document.addEventListener('mousedown', e => { if(pop.classList.contains('on') && !pop.contains(e.target) && !e.target.closest('#colbtn')) pop.classList.remove('on'); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && pop.classList.contains('on')) pop.classList.remove('on'); });
+})();
+function paintColBtn(){
+  $('coln').textContent = visCols().length + '/' + COLS.length;
+  const same = COL_HIDDEN.size === COL_DEFAULT_HIDDEN.length && COL_DEFAULT_HIDDEN.every(k => COL_HIDDEN.has(k));
+  $('colbtn').classList.toggle('on', !same);
+}
 
 /* ════ XF: susun & tapis setiap lajur (gaya Excel) untuk jadual dan senarai ════
    cfg: {key, heads:[el...], items:[el...], container, get:(item,i)=>text, onChange?:(visible)=>void}
@@ -1244,7 +1398,7 @@ function xfTable(key, headRow, body, onChange){
 /* ═════════ lukis semua ═════════ */
 function renderAll(){
   if(!DATA) return;
-  renderTelcoBtn(); renderFbar(); renderKpis();
+  renderTelcoBtn(); renderVendorBtn(); renderFbar(); renderKpis();
   statusPanel($('cpcrows'), 'cpc', CPC, ['other'], 'cpRaw');
   statusPanel($('wprows'),  'wp',  WP,  ['other','none'],        'wpRaw');
   renderMap(); renderAuth(); renderList();
