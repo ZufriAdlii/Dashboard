@@ -3,20 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Utara Infra Dashboard Hub</title>
+<title>UTARA INFRA | Dashboard Hub</title>
 
 <!-- === IKON TAB BROWSER (FAVICON) === -->
-<link rel="icon" href="favicon.ico?v=3" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" href="Loading Screen.png">
+<link rel="apple-touch-icon" href="Loading Screen.png">
+<link rel="shortcut icon" type="image/png" href="Loading Screen.png">
+<link rel="icon" type="image/png" href="Loading Screen.png">
 <meta name="theme-color" content="#000000">
 
 <!-- === PWA: install as an app === -->
-<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#07080b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Utara Infra">
+    <link rel="apple-touch-icon" href="Loading Screen.png">
+    <link rel="shortcut icon" type="image/png" href="Loading Screen.png">
+    <link rel="icon" type="image/png" href="Loading Screen.png">
     <meta name="theme-color" content="#000000">
 
 <!-- === Typefaces: display serif + UI sans + data mono === -->
@@ -899,18 +903,17 @@
       </span>
     </a>
 
-    <a class="card featured reveal" style="--d:.68s" href="UTARA_SLA_Dashboard_PowerBI_v6_09_26.html">
-      <span class="sheen" aria-hidden="true"></span>
+    <a class="card reveal" style="--d:.68s" href="cpc_operation.html">
       <div class="card-head">
         <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
         </div>
-        <span class="badge live">Now live</span>
+        <span class="kicker">CPC Operation</span>
       </div>
-      <h2>Company Progress</h2>
-      <p class="desc">SLA compliance, revenue recognition and CPC billing in one view — filtered by telco, PBM, method and month.</p>
+      <h2>CPC Operation</h2>
+      <p class="desc">CPC and work permit status by telco and district.</p>
       <div class="card-rule"></div>
-      <div class="meta">SLA &middot; Revenue &middot; CPC &middot; Reporting</div>
+      <div class="meta">Permit &middot; CPC &middot; Telco &middot; District</div>
       <span class="tag">
         Open dashboard
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -948,15 +951,6 @@
         <li>Tap <strong>Add</strong></li>
       </ol>
       <button class="sheet-close" id="ios-sheet-close" type="button">Got it</button>
-    </div>
-  </div>
-
-  <div class="sheet-backdrop" id="help-sheet">
-    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="help-sheet-title">
-      <h3 id="help-sheet-title">Install aplikasi</h3>
-      <p id="help-sheet-why"></p>
-      <ol id="help-sheet-steps"></ol>
-      <button class="sheet-close" id="help-sheet-close" type="button">Faham</button>
     </div>
   </div>
 
@@ -1116,48 +1110,10 @@
     if(!isStandalone()) btn.classList.add('show');
   });
 
-  // Always offer the button outside the installed app. When the browser has not
-  // offered an install prompt, the button explains why and what to do instead.
-  if(!isStandalone()){
+  // iOS has no install prompt API, so show the button and explain the steps.
+  if(isIOS && !isStandalone()){
     btn.classList.add('show');
   }
-
-  var help = document.getElementById('help-sheet');
-  var helpWhy = document.getElementById('help-sheet-why');
-  var helpSteps = document.getElementById('help-sheet-steps');
-  function setSteps(items){
-    helpSteps.textContent = '';
-    items.forEach(function(t){
-      var li = document.createElement('li');
-      li.innerHTML = t; helpSteps.appendChild(li);
-    });
-  }
-  function openHelp(){
-    var isEdge = /Edg\//.test(navigator.userAgent);
-    var appsUrl = isEdge ? 'edge://apps' : 'chrome://apps';
-    if(location.protocol === 'file:'){
-      helpWhy.textContent = 'Dashboard ini dibuka terus dari folder dalam komputer (alamat bermula dengan file:///). Pelayar hanya membenarkan install dari alamat https://.';
-      setSteps([
-        'Muat naik folder dashboard ke hosting (contohnya <strong>Netlify</strong> atau <strong>GitHub Pages</strong>)',
-        'Buka dashboard melalui alamat <strong>https://</strong> yang diberi',
-        'Tekan butang <strong>Install app</strong> ini sekali lagi'
-      ]);
-    } else if(!window.isSecureContext){
-      helpWhy.textContent = 'Alamat ini bukan https://, jadi pelayar tidak membenarkan install.';
-      setSteps(['Buka dashboard menggunakan alamat yang bermula dengan <strong>https://</strong>', 'Tekan butang <strong>Install app</strong> sekali lagi']);
-    } else {
-      helpWhy.textContent = 'Pelayar belum menawarkan install. Biasanya ini kerana versi lama aplikasi (ikon huruf "U") masih terpasang dalam komputer ini.';
-      setSteps([
-        'Buka tab baru dan taip <strong>' + appsUrl + '</strong>',
-        'Klik kanan <strong>Utara Infra Dashboard Hub</strong> dan pilih <strong>' + (isEdge ? 'Uninstall' : 'Remove from Chrome') + '</strong>',
-        'Kembali ke dashboard dan tekan <strong>Ctrl + Shift + R</strong>',
-        'Tekan <strong>Install app</strong> sekali lagi, atau guna menu pelayar: ' + (isEdge ? '<strong>⋯ → Apps → Install this site as an app</strong>' : '<strong>⋮ → Cast, save and share → Install page as app</strong>')
-      ]);
-    }
-    help.classList.add('open');
-  }
-  document.getElementById('help-sheet-close').addEventListener('click', function(){ help.classList.remove('open'); });
-  help.addEventListener('click', function(e){ if(e.target === help) help.classList.remove('open'); });
 
   btn.addEventListener('click', function(){
     if(deferredPrompt){
@@ -1170,8 +1126,6 @@
       });
     } else if(isIOS){
       sheet.classList.add('open');
-    } else {
-      openHelp();
     }
   });
 
@@ -1180,20 +1134,19 @@
     if(e.target === sheet) sheet.classList.remove('open');
   });
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){ sheet.classList.remove('open'); help.classList.remove('open'); }
+    if(e.key === 'Escape') sheet.classList.remove('open');
   });
 
   window.addEventListener('appinstalled', function(){
     deferredPrompt = null;
     btn.classList.remove('show');
     btnText.textContent = 'Installed';
-    help.classList.remove('open');
   });
 
   // Service worker: required for install, and gives offline access.
   if('serviceWorker' in navigator){
     window.addEventListener('load', function(){
-      navigator.serviceWorker.register('sw.js').then(function(reg){ reg.update(); }).catch(function(err){
+      navigator.serviceWorker.register('sw.js').catch(function(err){
         console.warn('Service worker registration failed:', err);
       });
     });
