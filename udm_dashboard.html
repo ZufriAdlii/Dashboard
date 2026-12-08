@@ -1877,6 +1877,20 @@ html:not([data-theme="dark"]) .cw-av{color:#fff}
   .cw-split-lg{gap:6px 12px}
   .cw-tile{padding:10px 12px}
 }
+
+/* ═══════════ Complete is always green, on every tab ═══════════ */
+.status-pill.complete,.status-pill.ok,
+html[data-theme="dark"] .status-pill.complete,
+html[data-theme="dark"][data-dark] .status-pill.complete{background:color-mix(in srgb,var(--st-done) 18%,transparent) !important;color:var(--st-done) !important}
+html:not([data-theme="dark"]) .status-pill.complete,html:not([data-theme="dark"]) .status-pill.ok{color:#1F7A45 !important}
+.status-pill.warn{background:color-mix(in srgb,var(--st-prog) 20%,transparent) !important;color:var(--st-prog) !important}
+html:not([data-theme="dark"]) .status-pill.warn{color:#A25B05 !important}
+.status-pill.idle{background:color-mix(in srgb,var(--ab-wait) 16%,transparent) !important;color:var(--ab-wait) !important}
+#ov-kpiCompleted,#dr-kpiCompleted,#ab-kpiDone,#ab-kpiEndorsed{color:var(--st-done) !important}
+.modal-box .mnode .mbar.on,.mnode .mbar.on{background:var(--st-done) !important}
+.modal-box .mdot.on,.mdot.on{background:var(--st-done) !important;border-color:var(--st-done) !important}
+:root{--attn:#B45309}
+html[data-theme="dark"]{--attn:#E7CF94}
 </style>
 </head>
 <body>
